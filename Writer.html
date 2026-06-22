@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writers Workshop — Support & Push</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8F0; --paper:#FFFDF8; --ink:#2C2416; --muted:#6B5F4E;
+  --border:#E8DDD0; --yellow:#FDE68A; --ydark:#92400E;
+  --gc:#E85D3A;
+  --sum:#1E6BB8; --suml:#EFF6FF; --sumb:#BFDBFE;
+  --sup:#0F766E; --supl:#ECFDF5; --supb:#99F6E4;
+  --push:#7C3AED; --pushl:#F5F3FF; --pushb:#DDD6FE;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:var(--ink);padding:1rem 1.75rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+.logo-pencil{font-size:1.8rem;animation:wiggle 3s ease-in-out infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.logo-text h1{font-family:'Fredoka One',cursive;font-size:1.55rem;color:var(--yellow);line-height:1;}
+.logo-text p{font-size:.7rem;font-weight:700;color:#A89880;text-transform:uppercase;letter-spacing:.06em;margin-top:.1rem;}
+.grade-badge{background:var(--yellow);color:var(--ydark);font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:999px;}
+.key-btn{font-family:'Nunito',sans-serif;font-size:.68rem;font-weight:800;padding:.22rem .6rem;border-radius:7px;border:1.5px solid;cursor:pointer;transition:all .15s;white-space:nowrap;background:transparent;}
+.key-btn.set{border-color:#10B981;color:#10B981;}
+.key-btn.unset{border-color:#EF4444;color:#EF4444;animation:keyblink 2s ease-in-out infinite;}
+@keyframes keyblink{0%,100%{opacity:1}50%{opacity:.5}}
+#userInfo{display:none;align-items:center;gap:.5rem;margin-left:auto;}
+.user-name-disp{font-size:.78rem;font-weight:800;color:var(--yellow);background:rgba(255,255,255,.08);padding:.25rem .7rem;border-radius:999px;}
+.logout-btn{font-family:'Nunito',sans-serif;font-size:.7rem;font-weight:700;padding:.25rem .6rem;border-radius:7px;border:1.5px solid #A89880;background:transparent;color:#A89880;cursor:pointer;transition:all .15s;}
+.logout-btn:hover{color:var(--yellow);border-color:var(--yellow);}
+
+/* MAIN TABS */
+.main-tabs{background:#1A1510;display:flex;padding:0 1.5rem;overflow-x:auto;}
+.mtab{font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:.7rem 1.1rem;border:none;background:transparent;color:#A89880;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap;}
+.mtab:hover{color:var(--yellow);}
+.mtab.on{color:var(--yellow);border-bottom-color:var(--yellow);background:rgba(255,255,255,.04);}
+
+/* LAYOUT */
+.wrap{max-width:880px;margin:0 auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;}
+.hero{background:var(--ink);border-radius:16px;padding:1.35rem 1.6rem;color:white;display:flex;align-items:center;gap:1.2rem;}
+.hero-icon{font-size:2.6rem;flex-shrink:0;}
+.hero h2{font-family:'Fredoka One',cursive;font-size:1.35rem;color:var(--yellow);line-height:1.1;}
+.hero p{font-size:.8rem;color:#A89880;font-weight:600;margin-top:.25rem;line-height:1.5;}
+.task-banner{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;}
+.task-banner span{border-radius:8px;padding:.26rem .72rem;font-size:.76rem;font-weight:800;}
+.tb-name{background:rgba(253,230,138,.18);color:var(--yellow);}
+.tb-topic{background:rgba(255,255,255,.1);color:#E2E8F0;}
+.tb-genre{background:rgba(255,255,255,.14);color:white;}
+
+/* CARDS */
+.card{background:var(--paper);border:2px solid var(--border);border-radius:14px;overflow:hidden;}
+.card-hd{background:#FAF6F0;border-bottom:2px solid var(--border);padding:.78rem 1.15rem;display:flex;align-items:center;gap:.65rem;}
+.card-hd h3{font-size:.9rem;font-weight:800;flex:1;}
+.card-hd .hint{font-size:.7rem;color:var(--muted);font-weight:600;}
+.badge{width:26px;height:26px;border-radius:50%;background:var(--gc);color:white;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;flex-shrink:0;}
+.card-bd{padding:1.1rem 1.15rem;}
+.helptext{font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:.8rem;line-height:1.55;}
+
+/* TIPS */
+.tips-bar{background:var(--yellow);border-radius:13px;padding:.85rem 1.05rem;border:2px solid #FCD34D;}
+.tips-title{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ydark);margin-bottom:.5rem;}
+.tip-row{display:flex;gap:.45rem;margin-bottom:.34rem;font-size:.8rem;font-weight:600;color:#78350F;line-height:1.45;}
+.tip-row:last-child{margin-bottom:0;}
+.tip-dot{width:5px;height:5px;border-radius:50%;background:var(--ydark);margin-top:6px;flex-shrink:0;}
+
+/* STRUCTURE STRIP */
+.struct-strip{display:flex;flex-wrap:wrap;gap:.45rem;align-items:stretch;}
+.struct-step{flex:1;min-width:120px;display:flex;align-items:center;gap:.5rem;background:white;border:2px solid var(--border);border-radius:10px;padding:.55rem .7rem;position:relative;}
+.struct-step .ss-n{width:22px;height:22px;border-radius:50%;background:var(--gc);color:white;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.struct-step .ss-t{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.3;}
+.struct-arrow{display:flex;align-items:center;color:var(--gc);font-weight:800;}
+@media(max-width:560px){.struct-arrow{display:none;}}
+.thesis-box{margin-top:.85rem;background:var(--supl);border:2px solid var(--supb);border-radius:11px;padding:.85rem 1rem;}
+.thesis-lbl{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sup);margin-bottom:.45rem;}
+.thesis-ex{font-family:'Lora',serif;font-style:italic;font-size:.85rem;line-height:1.65;color:#065F46;padding:.5rem .7rem;background:white;border-radius:8px;border:1.5px solid var(--supb);margin-bottom:.45rem;}
+.thesis-ex:last-child{margin-bottom:0;}
+.thesis-formula{font-size:.78rem;font-weight:600;color:#065F46;line-height:1.55;margin-top:.45rem;padding-left:.6rem;border-left:3px solid var(--sup);}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:.1rem;}
+.ck-row{display:flex;align-items:flex-start;gap:.6rem;padding:.45rem .15rem;border-bottom:1px solid var(--border);user-select:none;cursor:pointer;}
+.ck-row:last-child{border-bottom:none;}
+.ck-row input[type=checkbox]{margin-top:2px;width:16px;height:16px;accent-color:var(--gc);cursor:pointer;flex-shrink:0;}
+.ck-row label{font-size:.84rem;font-weight:600;cursor:pointer;line-height:1.45;}
+.ck-row.done label{text-decoration:line-through;color:var(--muted);}
+
+/* DRAFT */
+.draft-toolbar{display:flex;align-items:center;gap:.45rem;padding:.6rem .95rem;border-bottom:2px solid var(--border);background:#FAF6F0;flex-wrap:wrap;}
+.draft-toolbar span.tl{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
+.dpill{font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;padding:.22rem .62rem;border-radius:999px;border:1.5px solid var(--border);background:white;color:var(--muted);cursor:pointer;transition:all .12s;font-style:italic;}
+.dpill:hover{border-color:var(--gc);color:var(--gc);}
+#wc{margin-left:auto;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--border);padding:.18rem .55rem;border-radius:999px;}
+.lined{width:100%;min-height:300px;padding:1.05rem 1.25rem;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;color:var(--ink);border:none;background:repeating-linear-gradient(transparent,transparent 31px,#E8DDD068 31px,#E8DDD068 32px);line-height:32px;resize:vertical;outline:none;}
+
+/* SUPPORT BUTTON + PANEL */
+.support-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;}
+.support-btn{display:flex;align-items:center;gap:.5rem;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:800;padding:.78rem 1.3rem;border-radius:12px;border:2px solid var(--sup);background:var(--supl);color:var(--sup);cursor:pointer;transition:all .15s;}
+.support-btn:hover{background:var(--sup);color:white;transform:translateY(-2px);box-shadow:0 5px 16px rgba(15,118,110,.25);}
+.support-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
+.push-btn{display:flex;align-items:center;gap:.5rem;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:800;padding:.78rem 1.3rem;border-radius:12px;border:2px solid var(--push);background:var(--pushl);color:var(--push);cursor:pointer;transition:all .15s;}
+.push-btn:hover{background:var(--push);color:white;transform:translateY(-2px);box-shadow:0 5px 16px rgba(124,58,237,.25);}
+.push-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
+
+.support-panel{border:2px solid var(--supb);border-radius:13px;overflow:hidden;margin-top:.9rem;max-height:0;transition:max-height .45s ease;}
+.support-panel.open{max-height:2000px;}
+.support-panel.open.collapsed{max-height:52px;}
+.support-panel-hd{background:var(--sup);color:white;padding:.65rem 1.1rem;font-size:.84rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:.5rem;cursor:pointer;user-select:none;}
+.support-panel-hd:hover{filter:brightness(1.08);}
+.panel-chevron{font-size:.9rem;transition:transform .3s ease;flex-shrink:0;}
+.collapsed .panel-chevron{transform:rotate(-90deg);}
+.collapsed .support-panel-bd,.collapsed .push-panel-bd{opacity:0;}
+.support-panel-bd{padding:1rem 1.1rem;background:var(--supl);transition:opacity .2s ease;}
+.sp-intro{font-size:.8rem;font-weight:700;color:#065F46;margin-bottom:.75rem;line-height:1.5;}
+.sp-adapt{font-size:.74rem;font-weight:800;color:#065F46;background:#CCFBF1;border:1.5px solid var(--supb);border-radius:8px;padding:.4rem .7rem;margin-bottom:.75rem;}
+.frame-lbl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--sup);margin:.2rem 0 .45rem;}
+.frame-strip{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.85rem;}
+.frame-box{flex:1;min-width:96px;background:white;border:2px dashed var(--sup);border-radius:10px;padding:.55rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;}
+.frame-box .fb-n{width:22px;height:22px;border-radius:50%;background:var(--sup);color:white;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.frame-box .fb-t{font-size:.72rem;font-weight:700;color:var(--ink);line-height:1.25;}
+.wordbank{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem;}
+.wb-chip{font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;padding:.4rem .8rem;border-radius:999px;border:2px solid var(--sup);background:white;color:var(--sup);cursor:pointer;transition:all .14s;}
+.wb-chip:hover{background:var(--sup);color:white;transform:translateY(-1px);}
+.stem-group{margin-bottom:.9rem;}
+.stem-group:last-child{margin-bottom:0;}
+.stem-group-lbl{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sup);margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem;}
+.stem-chips{display:flex;flex-direction:column;gap:.4rem;}
+.stem-chip{display:flex;align-items:center;gap:.55rem;text-align:left;font-family:'Lora',serif;font-style:italic;font-size:.88rem;font-weight:400;padding:.55rem .85rem;border-radius:10px;border:2px solid var(--supb);background:white;color:var(--ink);cursor:pointer;transition:all .14s;line-height:1.5;}
+.stem-chip:hover{border-color:var(--sup);background:#F0FDFA;transform:translateX(3px);}
+.stem-chip .si{font-size:1rem;flex-shrink:0;font-style:normal;}
+.stem-loading{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1.5rem;text-align:center;}
+
+/* PUSH panel reuse support styling with purple */
+.push-panel{border:2px solid var(--pushb);border-radius:13px;overflow:hidden;margin-top:.9rem;max-height:0;transition:max-height .45s ease;}
+.push-panel.open{max-height:2000px;}
+.push-panel.open.collapsed{max-height:52px;}
+.push-panel-hd{background:var(--push);color:white;padding:.65rem 1.1rem;font-size:.84rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:.5rem;cursor:pointer;user-select:none;}
+.push-panel-hd:hover{filter:brightness(1.08);}
+.push-panel-bd{padding:1rem 1.1rem;background:var(--pushl);transition:opacity .2s ease;}
+.push-intro{font-size:.8rem;font-weight:700;color:#5B21B6;margin-bottom:.75rem;line-height:1.5;}
+.push-challenge{background:white;border:2px solid var(--pushb);border-radius:10px;padding:.7rem .9rem;margin-bottom:.55rem;}
+.push-challenge:last-child{margin-bottom:0;}
+.push-challenge .pc-lbl{font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--push);margin-bottom:.28rem;}
+.push-challenge .pc-txt{font-size:.85rem;font-weight:600;color:var(--ink);line-height:1.55;}
+
+/* FEEDBACK */
+.fb-btn{width:100%;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;padding:.9rem;border-radius:12px;border:none;background:var(--ink);color:white;cursor:pointer;transition:all .15s;}
+.fb-btn:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(0,0,0,.2);}
+.fb-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+.fb-result{background:var(--paper);border:2px solid var(--border);border-radius:14px;overflow:hidden;max-height:0;transition:max-height .45s;}
+.fb-result.open{max-height:1400px;}
+.fb-result-hd{padding:.78rem 1.15rem;background:var(--ink);color:white;font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:.5rem;}
+.fb-result-body{padding:1.1rem 1.15rem;font-size:.9rem;font-weight:600;line-height:1.78;}
+.fb-result-body h4{font-family:'Nunito',sans-serif;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gc);margin:.85rem 0 .35rem;}
+.fb-result-body h4:first-child{margin-top:0;}
+.fb-result-body p{margin-bottom:.5rem;}
+.fb-after-bar{display:flex;flex-wrap:wrap;gap:.6rem;padding:0 1.15rem 1.1rem;}
+
+/* GENRE PICKER (login) */
+.genre-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+@media(max-width:520px){.genre-pick{grid-template-columns:repeat(2,1fr);}}
+.gp-card{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.85rem .6rem;border-radius:13px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);cursor:pointer;transition:all .16s;text-align:center;}
+.gp-card:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+.gp-card.on{border-color:var(--yellow);background:rgba(253,230,138,.14);}
+.gp-icon{font-size:1.7rem;}
+.gp-name{font-size:.84rem;font-weight:800;color:white;}
+.gp-desc{font-size:.64rem;font-weight:600;color:#A89880;}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:1.5rem 1.5rem 2.5rem;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#loginScreen::before{content:'';flex:1 0 1rem;}
+#loginScreen::after{content:'';flex:1 0 1rem;}
+.login-logo{text-align:center;margin-bottom:1.5rem;}
+.login-logo .pencil-anim{font-size:3.2rem;display:block;animation:wiggle 2.5s ease-in-out infinite;}
+.login-logo h1{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--yellow);margin-top:.5rem;}
+.login-logo p{font-size:.76rem;font-weight:700;color:#A89880;text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;}
+.login-form{display:flex;flex-direction:column;gap:1.05rem;width:100%;max-width:480px;}
+.lf-field{display:flex;flex-direction:column;gap:.4rem;}
+.lf-field label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#A89880;}
+.lf-field input{font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;padding:.7rem .95rem;border-radius:10px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:white;outline:none;transition:border-color .15s;}
+.lf-field input::placeholder{color:#6B5F4E;}
+.lf-field input:focus{border-color:var(--yellow);}
+.lf-error{display:none;font-size:.78rem;font-weight:700;color:#FCA5A5;}
+.lf-error.show{display:block;}
+.lf-submit{width:100%;padding:.85rem;border-radius:11px;border:none;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .15s;background:var(--yellow);color:var(--ydark);}
+.lf-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(253,230,138,.25);}
+.lf-codehint{font-size:.72rem;font-weight:600;color:#A89880;line-height:1.5;margin-top:-.4rem;}
+.profile-box{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:12px;padding:.9rem 1rem;}
+.profile-sub{font-size:.72rem;font-weight:800;color:#C9BBA4;margin-bottom:.5rem;}
+.pf-hint{font-weight:600;color:#8A7A64;text-transform:none;letter-spacing:0;}
+.cat4-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;}
+@media(max-width:480px){.cat4-grid{grid-template-columns:repeat(2,1fr);}}
+.cat4-cell{display:flex;flex-direction:column;gap:.25rem;}
+.cat4-cell span{font-size:.64rem;font-weight:800;color:#A89880;text-transform:uppercase;letter-spacing:.04em;text-align:center;}
+.cat4-cell input,.ngrt-input{font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;text-align:center;padding:.5rem .4rem;border-radius:8px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:white;outline:none;transition:border-color .15s;}
+.cat4-cell input:focus,.ngrt-input:focus{border-color:var(--yellow);}
+.bias-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;}
+.bias-btn{display:flex;align-items:center;gap:.5rem;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;padding:.6rem .7rem;border-radius:10px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#E2E8F0;cursor:pointer;transition:all .15s;text-align:left;}
+.bias-btn span{line-height:1.15;}
+.bias-btn:hover{background:rgba(255,255,255,.12);}
+.bias-btn.on{border-color:var(--yellow);background:rgba(253,230,138,.16);color:white;}
+.ngrt-input{width:140px;text-align:left;padding-left:.8rem;}
+.age-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem;}
+.age-cell .ngrt-input{width:100%;}
+.profile-readout{margin-top:.7rem;font-size:.76rem;font-weight:700;line-height:1.5;color:var(--yellow);min-height:1.1em;}
+.profile-readout .pr-bias{display:inline-block;background:rgba(253,230,138,.15);border-radius:6px;padding:.1rem .5rem;margin:.15rem .25rem .15rem 0;}
+
+/* API KEY MODAL */
+.apikey-overlay{position:fixed;inset:0;background:rgba(22,18,14,.94);z-index:3000;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.apikey-modal{background:white;border-radius:18px;width:min(480px,95vw);padding:2rem 2.2rem;box-shadow:0 30px 80px rgba(0,0,0,.45);}
+.apikey-modal h2{font-family:'Fredoka One',cursive;font-size:1.5rem;color:#2C2416;margin-bottom:.35rem;}
+.apikey-modal .akdesc{font-size:.84rem;font-weight:600;color:#6B5F4E;line-height:1.65;margin-bottom:1.15rem;}
+.ak-row{display:flex;gap:.5rem;margin-bottom:.65rem;}
+.ak-field{flex:1;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;padding:.65rem .9rem;border:2px solid #E8DDD0;border-radius:10px;color:#2C2416;outline:none;transition:border-color .15s;}
+.ak-field:focus{border-color:#2C2416;}
+.ak-save{font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;padding:.65rem 1.2rem;border-radius:10px;border:none;background:#2C2416;color:#FDE68A;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.ak-save:hover{background:#4A3728;}
+.ak-note{font-size:.73rem;color:#A89880;font-weight:600;line-height:1.55;}
+.ak-note strong{color:#6B5F4E;}
+
+/* AUDIO COACH */
+.coach-wrap{max-width:840px;margin:0 auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;}
+.ccard{background:var(--paper);border:2px solid var(--border);border-radius:14px;overflow:hidden;}
+.ccard-hd{background:#FAF6F0;border-bottom:2px solid var(--border);padding:.78rem 1.15rem;display:flex;align-items:center;gap:.65rem;}
+.ccard-hd h3{font-size:.9rem;font-weight:800;}
+.cbadge{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;flex-shrink:0;}
+.ccard-bd{padding:1.1rem 1.15rem;}
+.crow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;}
+@media(max-width:600px){.crow3{grid-template-columns:1fr;}}
+.cfg{display:flex;flex-direction:column;gap:.3rem;}
+.cfg label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
+.cfg input,.cfg select{font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;padding:.55rem .8rem;border:2px solid var(--border);border-radius:9px;color:var(--ink);outline:none;background:white;}
+.cfg input:focus,.cfg select:focus{border-color:var(--ink);}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem;}
+.pbtn{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.75rem .5rem;border-radius:11px;border:2px solid var(--border);background:white;cursor:pointer;transition:all .15s;text-align:center;}
+.pbtn:hover{border-color:var(--ink);}
+.pbtn.on{border-color:var(--ink);background:var(--ink);color:white;}
+.pbtn .pi{font-size:1.4rem;}
+.pbtn .pn{font-size:.78rem;font-weight:800;}
+.pbtn .pd{font-size:.62rem;font-weight:600;opacity:.7;}
+.audio-zone{background:linear-gradient(135deg,#1A1510,#2C2416);border-radius:16px;padding:1.65rem;display:flex;flex-direction:column;align-items:center;gap:1.05rem;text-align:center;}
+.mic-ring{width:84px;height:84px;border-radius:50%;background:rgba(253,230,138,.12);border:3px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:2.2rem;cursor:pointer;transition:all .2s;}
+.mic-ring:hover{transform:scale(1.05);}
+.mic-ring.rec{background:rgba(239,68,68,.2);border-color:#EF4444;animation:micpulse 1.2s infinite;}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.4)}50%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+.rec-time{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--yellow);}
+.rec-stat{font-size:.82rem;font-weight:700;color:#A89880;}
+.rec-stat.live{color:#FCA5A5;}
+.abtns{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;}
+.abtn{font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:.55rem 1.1rem;border-radius:10px;cursor:pointer;transition:all .15s;border:2px solid;}
+.abtn.sec{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#E2E8F0;}
+.abtn.sec:hover{border-color:var(--yellow);color:var(--yellow);}
+.abtn.pri{border-color:#EF4444;background:rgba(239,68,68,.15);color:#FCA5A5;}
+audio#aPlay{width:100%;border-radius:8px;display:none;margin-top:.18rem;}
+.tx-card{background:var(--paper);border:2px solid var(--border);border-radius:12px;overflow:hidden;}
+.tx-hd{background:#FAF6F0;border-bottom:2px solid var(--border);padding:.58rem .95rem;display:flex;align-items:center;gap:.45rem;}
+.tx-hd span{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
+.live-dot{font-size:.63rem;background:#FEE2E2;color:#DC2626;padding:.12rem .42rem;border-radius:999px;font-weight:700;}
+#txBox{width:100%;min-height:108px;padding:.85rem .98rem;font-family:'Lora',serif;font-size:.9rem;color:var(--ink);border:none;background:transparent;outline:none;resize:vertical;line-height:1.7;}
+.coach-btn{width:100%;font-family:'Nunito',sans-serif;font-size:1.02rem;font-weight:800;padding:.92rem;border-radius:13px;border:none;background:linear-gradient(135deg,#2C2416,#4A3728);color:var(--yellow);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:.5rem;letter-spacing:.03em;}
+.coach-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.25);}
+.coach-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* RESULTS (coach rubric) */
+.results{display:none;flex-direction:column;gap:1rem;}
+.results.open{display:flex;}
+.rub-card{background:var(--paper);border:2px solid var(--border);border-radius:14px;overflow:hidden;}
+.rub-hd{background:var(--ink);color:white;padding:.78rem 1.15rem;font-size:.85rem;font-weight:800;}
+.rub-table{width:100%;border-collapse:collapse;}
+.rub-table th{background:#FAF6F0;padding:.52rem .95rem;font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;border-bottom:2px solid var(--border);}
+.rub-table td{padding:.82rem .95rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.rub-table tr:last-child td{border-bottom:none;}
+.cn{font-size:.82rem;font-weight:800;}
+.cf{font-size:.77rem;font-weight:600;color:var(--muted);line-height:1.5;}
+.scol{text-align:center;min-width:82px;}
+.sdots{display:flex;justify-content:center;gap:3px;margin-bottom:3px;}
+.sdot{width:10px;height:10px;border-radius:50%;background:#E5E7EB;}
+.sdot.on{background:currentColor;}
+.slv{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:.16rem .42rem;border-radius:999px;white-space:nowrap;}
+.sc1{color:#EF4444}.sc2{color:#F97316}.sc3{color:#3B82F6}.sc4{color:#10B981}
+.sl1{color:#DC2626;background:#FEE2E2}.sl2{color:#C2410C;background:#FED7AA}.sl3{color:#1D4ED8;background:#DBEAFE}.sl4{color:#065F46;background:#D1FAE5}
+.ovr-card{background:var(--paper);border:2px solid #C7D2FE;border-radius:14px;overflow:hidden;}
+.ovr-hd{background:#EEF2FF;border-bottom:2px solid #C7D2FE;padding:.78rem 1.15rem;font-size:.82rem;font-weight:800;color:#3730A3;}
+.ovr-bd{padding:1.05rem 1.15rem;font-size:.88rem;font-weight:600;line-height:1.8;}
+.ex-card{background:#FFFBEB;border:2px solid #FCD34D;border-radius:14px;overflow:hidden;}
+.ex-hd{background:#FEF3C7;border-bottom:2px solid #FCD34D;padding:.78rem 1.15rem;font-size:.82rem;font-weight:800;color:#92400E;}
+.ex-bd{padding:1.05rem 1.15rem;font-family:'Lora',serif;font-size:.9rem;font-style:italic;line-height:1.9;color:#78350F;}
+.ex-note{margin-top:.62rem;padding-top:.62rem;border-top:1px solid #FCD34D;font-family:'Nunito',sans-serif;font-style:normal;font-size:.75rem;font-weight:700;color:#92400E;}
+.ns-card{background:#F0FDF4;border:2px solid #86EFAC;border-radius:14px;padding:.88rem 1.05rem;display:flex;gap:.65rem;align-items:flex-start;}
+.ns-icon{font-size:1.25rem;flex-shrink:0;}
+.ns-lbl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#166534;margin-bottom:.22rem;}
+.ns-txt{font-size:.87rem;font-weight:600;color:#14532D;line-height:1.5;}
+.print-btn{align-self:flex-end;display:flex;align-items:center;gap:.5rem;font-family:'Nunito',sans-serif;font-size:.86rem;font-weight:800;padding:.72rem 1.35rem;border-radius:11px;border:2px solid var(--border);background:white;color:var(--ink);cursor:pointer;transition:all .12s;}
+.print-btn:hover{background:var(--ink);color:white;border-color:var(--ink);}
+
+/* SPINNER + TOAST */
+.spinner{width:34px;height:34px;border:4px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin-wrap{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.5rem;text-align:center;}
+.spin-wrap p{font-size:.85rem;font-weight:700;color:var(--muted);}
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:2000;display:flex;flex-direction:column;gap:.45rem;pointer-events:none;}
+.toast{background:#2C2416;color:white;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;padding:.58rem 1.05rem;border-radius:10px;transform:translateX(130%);transition:transform .35s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:.42rem;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+.toast.show{transform:translateX(0);}
+.toast.ok{background:#065F46;}
+.toast.warn{background:#92400E;}
+</style>
+</head>
+<body>
+
+<!-- ════════ LOGIN ════════ -->
+<div id="loginScreen">
+  <div class="login-logo">
+    <span class="pencil-anim">✏️</span>
+    <h1>Writers Workshop</h1>
+    <p>Support &amp; Push · Year 5–6</p>
+  </div>
+  <div class="login-form" id="loginForm">
+    <div class="lf-field">
+      <label>① Your First Name</label>
+      <input type="text" id="studentName" placeholder="Type your name here…" autocomplete="given-name">
+    </div>
+    <div class="lf-field">
+      <label>② Topic or Title for Today</label>
+      <input type="text" id="topicTitle" placeholder="e.g. The Mysterious Package, Should we have homework?…">
+    </div>
+    <div class="lf-field">
+      <label>③ Choose Your Type of Writing</label>
+      <div class="genre-pick" id="genrePick"></div>
+    </div>
+    <div class="lf-field">
+      <label>④ My Learning Profile <span style="text-transform:none;font-weight:600;color:#8A7A64">(optional — helps tailor your support)</span></label>
+      <div class="profile-box">
+        <div class="profile-sub">My CAT4 strength <span class="pf-hint">(your teacher will tell you — choose one)</span></div>
+        <div class="bias-pick" id="biasPick">
+          <button type="button" class="bias-btn" data-bias="verbal" onclick="pickBias('verbal')">📖<span>Verbal</span></button>
+          <button type="button" class="bias-btn" data-bias="non-verbal" onclick="pickBias('non-verbal')">🧩<span>Non-Verbal / Spatial</span></button>
+          <button type="button" class="bias-btn" data-bias="even" onclick="pickBias('even')">⚖️<span>Even / Balanced</span></button>
+          <button type="button" class="bias-btn on" data-bias="" onclick="pickBias('')">🤷<span>Not sure</span></button>
+        </div>
+        <div class="age-row">
+          <div class="age-cell">
+            <div class="profile-sub">NGRT reading age <span class="pf-hint">(e.g. 9.5)</span></div>
+            <input type="number" step="0.1" id="ngrtAge" min="5" max="18" placeholder="e.g. 9.5" class="ngrt-input">
+          </div>
+          <div class="age-cell">
+            <div class="profile-sub">My real age <span class="pf-hint">(e.g. 10.5)</span></div>
+            <input type="number" step="0.1" id="realAge" min="5" max="18" placeholder="e.g. 10.5" class="ngrt-input">
+          </div>
+        </div>
+        <div class="profile-readout" id="profileReadout"></div>
+      </div>
+    </div>
+    <div class="lf-field">
+      <label>⑤ AI Class Code</label>
+      <input type="password" id="aiCode" placeholder="Type the code your teacher gave you…" autocomplete="off" onkeydown="if(event.key==='Enter')doStudentLogin()">
+      <div class="lf-codehint">This unlocks AI feedback &amp; support. Your teacher will share it. You can add it later too.</div>
+    </div>
+    <div class="lf-error" id="loginError">Please enter your name, a topic, and choose a writing type.</div>
+    <button class="lf-submit" onclick="doStudentLogin()">Open My Workshop →</button>
+  </div>
+</div>
+
+<!-- ════════ APP ════════ -->
+<div id="mainApp" style="display:none">
+<div class="topbar">
+  <div class="logo-pencil">✏️</div>
+  <div class="logo-text"><h1>Writers Workshop</h1><p>Support &amp; Push · Year 5–6</p></div>
+  <div class="grade-badge">Gr. 5–6</div>
+  <button class="key-btn unset" id="keyBtn" onclick="openKeyModal()" title="AI class code">🔑 AI Code</button>
+  <div id="userInfo">
+    <span class="user-name-disp" id="userNameDisp"></span>
+    <span class="user-name-disp" id="profileChip" style="display:none;background:rgba(15,118,110,.25);color:#5EEAD4"></span>
+    <button class="logout-btn" onclick="doLogout()">← Change</button>
+  </div>
+</div>
+<div class="main-tabs" id="mainTabs">
+  <button class="mtab on" id="mWrite" onclick="goTab('Write')">✍️ Write &amp; Speak</button>
+  <button class="mtab" id="mSummary" onclick="goTab('Summary')" style="display:none">📋 Summary Workshop</button>
+</div>
+
+<!-- ════ WRITE TAB ════ -->
+<div id="pWrite">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-icon" id="heroIcon">📖</div>
+    <div style="flex:1">
+      <h2 id="heroTitle">Narrative Writing</h2>
+      <p id="heroDesc">Draft your writing, then choose Support or Push — and get AI coach feedback whenever you're ready.</p>
+      <div class="task-banner">
+        <span class="tb-name" id="bannerName"></span>
+        <span class="tb-topic" id="bannerTopic"></span>
+        <span class="tb-genre" id="bannerGenre"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Genre tips -->
+  <div class="tips-bar">
+    <div class="tips-title">✨ <span id="tipGenreName">Narrative</span> writing tips</div>
+    <div id="tipsList"></div>
+  </div>
+
+  <!-- Structure + purpose -->
+  <div class="card" id="structureCard">
+    <div class="card-hd"><div class="badge" style="background:var(--ink)">🧱</div><h3>How to structure your writing</h3><span class="hint" id="purposeNote"></span></div>
+    <div class="card-bd">
+      <div class="struct-strip" id="structStrip"></div>
+      <div class="thesis-box" id="thesisBox" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Draft -->
+  <div class="card">
+    <div class="card-hd"><div class="badge">✍️</div><h3>Write your draft</h3><span class="hint">Topic: <strong id="hdTopic"></strong></span></div>
+    <div class="draft-toolbar">
+      <span class="tl">Sentence starters:</span>
+      <span id="starterPills" style="display:flex;flex-wrap:wrap;gap:.4rem"></span>
+      <span id="wc">0 words</span>
+    </div>
+    <textarea class="lined" id="draftArea" placeholder="Start writing here… Tap a sentence starter above if you need a way in." oninput="countWords()"></textarea>
+  </div>
+
+  <!-- SUPPORT / PUSH bar -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:var(--sup)">🪜</div><h3>Need a hand, or ready for a challenge?</h3><span class="hint">Support = sentence stems · Push = extend yourself</span></div>
+    <div class="card-bd">
+      <p class="helptext">Stuck on how to phrase something? Tap <strong>Get Support</strong> for sentence stems made just for your topic and this kind of writing. Feeling confident? Tap <strong>Push Me</strong> for ways to level up.</p>
+      <div class="support-bar">
+        <button class="support-btn" id="supportBtn" onclick="getSupport()">🪜 Get Support — Sentence Stems</button>
+        <button class="push-btn" id="pushBtn" onclick="getPush()">🚀 Push Me — Challenge Cards</button>
+      </div>
+      <!-- Support panel -->
+      <div class="support-panel" id="supportPanel">
+        <div class="support-panel-hd" onclick="togglePanel('supportPanel')"><span>🪜 Sentence Stems for "<span id="supTopicLbl"></span>"</span><span class="panel-chevron">▾</span></div>
+        <div class="support-panel-bd" id="supportBody"></div>
+      </div>
+      <!-- Push panel -->
+      <div class="push-panel" id="pushPanel">
+        <div class="push-panel-hd" onclick="togglePanel('pushPanel')"><span>🚀 Push Challenges for "<span id="pushTopicLbl"></span>"</span><span class="panel-chevron">▾</span></div>
+        <div class="push-panel-bd" id="pushBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Checklist -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:var(--gc)">✅</div><h3>Success checklist</h3><span class="hint"><span id="ckCount">0</span>/<span id="ckTotal">0</span> ticked</span></div>
+    <div class="card-bd">
+      <p class="helptext">Tick each one off as you go. Aim to meet them all before you finish.</p>
+      <div class="checklist" id="checklist"></div>
+    </div>
+  </div>
+
+  <!-- Feedback -->
+  <button class="fb-btn" id="fbBtn" onclick="getWriteFeedback()">🤖 Get my writing coach feedback</button>
+  <div class="fb-result" id="fbResult">
+    <div class="fb-result-hd">💬 Your Writing Coach</div>
+    <div class="fb-result-body" id="fbBody"></div>
+    <div class="fb-after-bar" id="fbAfterBar" style="display:none">
+      <button class="support-btn" onclick="getSupport()" style="font-size:.84rem;padding:.6rem 1.1rem">🪜 I'd like some support stems</button>
+      <button class="push-btn" onclick="getPush()" style="font-size:.84rem;padding:.6rem 1.1rem">🚀 Push me further</button>
+    </div>
+  </div>
+
+  <!-- ═══ READ ALOUD (Audio Coach, now inside the Write flow) ═══ -->
+  <div class="card" style="border-color:var(--ink)">
+    <div class="card-hd" style="background:#1A1510"><div class="badge" style="background:var(--yellow);color:var(--ydark)">🎙️</div><h3 style="color:var(--yellow)">Read your writing aloud</h3><span class="hint" style="color:#A89880">Record one section for a rubric score</span></div>
+    <div class="card-bd">
+      <p class="helptext">Read part of your writing aloud and your coach will score it on a rubric, quote your actual words, and show a strong example. Pick which section you're sharing, then drop in your draft or speak it.</p>
+
+      <!-- Hidden inputs carried from login so the coach engine has what it needs -->
+      <input type="hidden" id="sName"><input type="hidden" id="sDate"><input type="hidden" id="gSelect" value="narrative">
+
+      <!-- Section picker -->
+      <div style="margin-bottom:.9rem">
+        <div style="font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.5rem">Which section are you reading?</div>
+        <div class="pgrid" id="portionGrid"></div>
+      </div>
+
+      <!-- Recorder -->
+      <div class="audio-zone">
+        <div class="mic-ring" id="micRing" onclick="toggleRec()">🎙️</div>
+        <div class="rec-time" id="recTimer">0:00</div>
+        <div class="rec-stat" id="recStat">Tap the microphone to begin recording</div>
+        <div class="abtns">
+          <label class="abtn sec" for="audioFile">📁 Upload audio file instead</label>
+          <input type="file" id="audioFile" accept="audio/*" style="display:none" onchange="handleUpload(event)">
+          <button class="abtn pri" id="stopBtn" onclick="stopRec()" style="display:none">⏹️ Stop Recording</button>
+        </div>
+        <audio id="aPlay" controls></audio>
+      </div>
+
+      <!-- Transcript with a one-tap pull from the draft -->
+      <div class="tx-card" style="margin-top:.9rem">
+        <div class="tx-hd">
+          <span>Transcript / Your writing text</span>
+          <span class="live-dot" id="liveDot" style="display:none">🎙️ Live</span>
+          <button class="dpill" style="margin-left:auto" onclick="pullDraftIntoCoach()" title="Copy your draft above into here">⬆️ Use my draft</button>
+        </div>
+        <textarea id="txBox" placeholder="Tap “Use my draft” to bring your writing down here, or speak/type a section before getting feedback."></textarea>
+      </div>
+
+      <button class="coach-btn" id="coachBtn" onclick="getCoachFeedback()" style="margin-top:.9rem">📊 Get Detailed Coach Feedback</button>
+
+      <div class="results" id="coachResults" style="margin-top:1rem">
+        <div class="rub-card">
+          <div class="rub-hd">📊 Writing Rubric — <span id="rubTitle"></span></div>
+          <table class="rub-table"><thead><tr><th style="min-width:150px">Category</th><th>Coach Feedback</th><th style="text-align:center;min-width:95px">Score</th></tr></thead><tbody id="rubBody"></tbody></table>
+        </div>
+        <div class="ovr-card"><div class="ovr-hd">💬 Overall Coach Feedback</div><div class="ovr-bd" id="ovrTxt"></div></div>
+        <div class="ex-card"><div class="ex-hd">⭐ Exemplar — What Strong Writing Looks Like</div><div class="ex-bd" id="exEl"></div></div>
+        <div class="ns-card"><div class="ns-icon">🎯</div><div><div class="ns-lbl">Your Next Step</div><div class="ns-txt" id="nsEl"></div></div></div>
+        <button class="print-btn" onclick="printFB()">🖨️ Print This Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TEACHER SESSION SUMMARY ═══ -->
+  <div class="card" style="border-color:#C7D2FE">
+    <div class="card-hd" style="background:#EEF2FF"><div class="badge" style="background:#4338CA">👩‍🏫</div><h3 style="color:#3730A3">Teacher session summary</h3><span class="hint" style="color:#6366F1">For your teacher — profile, support used, checklist &amp; feedback</span></div>
+    <div class="card-bd">
+      <p class="helptext">This gathers everything from this session into one printable page for your teacher: your learning profile and scaffold level, which supports you used, how much of the success checklist you ticked, your draft, and the coach feedback.</p>
+      <button class="print-btn" style="align-self:flex-start" onclick="exportTeacherSummary()">🧾 Open teacher summary (print / save PDF)</button>
+    </div>
+  </div>
+</div>
+</div>
+<div id="pSummary" style="display:none">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-icon">📋</div>
+    <div style="flex:1">
+      <h2>Summary Workshop</h2>
+      <p>Follow the <em>Step Up to Writing</em> method: Burrito Fold → Real Sentence → Fact Outline → Write your paragraph.</p>
+    </div>
+  </div>
+
+  <!-- Source text -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:#6B5F4E">0</div><h3>Your text to summarise</h3><span class="hint">Upload or paste, then read carefully</span></div>
+    <div class="card-bd">
+      <p class="helptext">Paste the article, chapter, or passage you are summarising today.</p>
+      <textarea id="origText" placeholder="Paste the text you want to summarise here…" style="width:100%;min-height:130px;padding:.85rem 1rem;font-family:'Lora',serif;font-size:.87rem;color:var(--ink);border:2px solid var(--border);border-radius:11px;resize:vertical;outline:none;line-height:1.65;background:white"></textarea>
+    </div>
+  </div>
+
+  <!-- First Thought -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:#7C3AED">💭</div><h3>First Thought</h3><span class="hint">What is this mainly about?</span></div>
+    <div class="card-bd">
+      <p class="helptext">After your first read, write 1–2 sentences: <em>What is this mainly about? What is the author's key message?</em></p>
+      <textarea id="firstThought" placeholder="e.g. This is mainly about how plastic pollution harms ocean wildlife…" style="width:100%;min-height:72px;padding:.78rem .95rem;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:600;color:var(--ink);border:2px solid var(--border);border-radius:10px;resize:vertical;outline:none;line-height:1.6;background:white"></textarea>
+    </div>
+  </div>
+
+  <!-- Topic sentence (Burrito Fold) -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:var(--sum)">1</div><h3>Topic sentence — the Burrito Fold</h3><span class="hint">Identify · Verb · Finish Thought</span></div>
+    <div class="card-bd">
+      <p class="helptext">Each part of your topic sentence has a job. Fill all three, then check your real sentence below.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem" id="bfGrid">
+        <div class="cfg"><label>① Identify the source</label><textarea id="sId" placeholder="The article 'Going Green' by WWF…" oninput="updatePreview()" style="font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;padding:.5rem .7rem;border:2px solid var(--border);border-radius:8px;min-height:70px;resize:vertical;outline:none"></textarea></div>
+        <div class="cfg"><label>② Select a verb</label><textarea id="sVb" placeholder="describes / explains / argues…" oninput="updatePreview()" style="font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;padding:.5rem .7rem;border:2px solid var(--border);border-radius:8px;min-height:70px;resize:vertical;outline:none"></textarea><div id="verbChips" style="display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.3rem"></div></div>
+        <div class="cfg"><label>③ Finish the thought</label><textarea id="sFi" placeholder="…why volcanoes erupt and what happens next" oninput="updatePreview()" style="font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;padding:.5rem .7rem;border:2px solid var(--border);border-radius:8px;min-height:70px;resize:vertical;outline:none"></textarea></div>
+      </div>
+      <div style="background:var(--suml);border:2px solid var(--sumb);border-radius:11px;padding:.85rem 1rem;margin-top:.75rem">
+        <div style="font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--sum);margin-bottom:.3rem">📖 Your topic sentence preview</div>
+        <div id="topicPreview" style="font-size:.95rem;font-weight:700;line-height:1.6;font-style:italic;min-height:1.5em"><em style="color:var(--muted);font-size:.87rem">Fill in the three columns to build your sentence…</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real sentence -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:var(--sum)">2</div><h3>Copy it as a real sentence</h3><span class="hint">Capitals · Spelling · Full stop</span></div>
+    <div class="card-bd">
+      <input type="text" id="realSent" placeholder="Write your polished topic sentence here…" style="width:100%;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;padding:.65rem .9rem;border:2px solid var(--border);border-radius:9px;outline:none">
+      <button onclick="autoFill()" style="margin-top:.55rem;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:700;padding:.3rem .8rem;border-radius:8px;border:2px solid var(--sum);color:var(--sum);background:var(--suml);cursor:pointer">✨ Auto-fill from Step 1</button>
+    </div>
+  </div>
+
+  <!-- Fact outline -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:var(--sum)">3</div><h3>Create your fact outline</h3><span class="hint">3–6 short facts</span></div>
+    <div class="card-bd">
+      <p class="helptext">Write a dash-list of key facts. Keep each one very short — 2–3 words.</p>
+      <div id="factList"></div>
+      <button onclick="addFact()" style="margin-top:.4rem;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;padding:.4rem .9rem;border-radius:8px;border:2px dashed var(--sumb);background:var(--suml);color:var(--sum);cursor:pointer">+ Add another fact</button>
+    </div>
+  </div>
+
+  <!-- Write paragraph -->
+  <div class="card">
+    <div class="card-hd"><div class="badge" style="background:var(--sum)">4</div><h3>Write your summary paragraph</h3><span class="hint">Topic sentence → facts with transitions</span></div>
+    <div class="card-bd">
+      <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem">
+        <button class="dpill" onclick="insTrans('First, ')">First,</button>
+        <button class="dpill" onclick="insTrans('Next, ')">Next,</button>
+        <button class="dpill" onclick="insTrans('Also, ')">Also,</button>
+        <button class="dpill" onclick="insTrans('In addition, ')">In addition,</button>
+        <button class="dpill" onclick="insTrans('Finally, ')">Finally,</button>
+      </div>
+      <textarea id="sumDraft" placeholder="Start with your topic sentence, then expand each fact using transition words…" oninput="sumWC()" style="width:100%;min-height:150px;padding:.85rem 1rem;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:600;color:var(--ink);border:2px solid var(--border);border-radius:11px;resize:vertical;outline:none;line-height:1.7"></textarea>
+      <div style="text-align:right;font-size:.7rem;font-weight:700;color:var(--muted);margin-top:.3rem"><span id="sumWcEl">0 words</span></div>
+      <!-- Support for summary too -->
+      <div class="support-bar" style="margin-top:.7rem">
+        <button class="support-btn" id="sumSupportBtn" onclick="getSummarySupport()" style="font-size:.86rem;padding:.62rem 1.1rem">🪜 Get Support — Summary Stems</button>
+      </div>
+      <div class="support-panel" id="sumSupportPanel">
+        <div class="support-panel-hd" onclick="togglePanel('sumSupportPanel')"><span>🪜 Summary Sentence Stems</span><span class="panel-chevron">▾</span></div>
+        <div class="support-panel-bd" id="sumSupportBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="fb-btn" id="sumFbBtn" onclick="getSumFeedback()">🤖 Get summary coach feedback</button>
+  <div class="fb-result" id="sumFbResult">
+    <div class="fb-result-hd">💬 Summary Coach</div>
+    <div class="fb-result-body" id="sumFbBody"></div>
+  </div>
+</div>
+</div>
+
+</div><!-- /mainApp -->
+
+<!-- API KEY MODAL -->
+<div class="apikey-overlay" id="apikeyOverlay" style="display:none">
+  <div class="apikey-modal">
+    <h2>🔑 AI Class Code</h2>
+    <p class="akdesc">Type the <strong>class code</strong> your teacher gave you. You only need to do this once on this device — it unlocks AI feedback and sentence-stem support.</p>
+    <div class="ak-row">
+      <input class="ak-field" type="password" id="akField" placeholder="class code…" autocomplete="off" onkeydown="if(event.key==='Enter')saveKey()">
+      <button class="ak-save" onclick="saveKey()">Save &amp; connect</button>
+    </div>
+    <p class="ak-note"><strong>Privacy:</strong> The code is saved on this device only. Clear it any time by clicking 🔑 again.</p>
+    <div style="margin-top:1rem;display:flex;gap:.65rem;align-items:center">
+      <button onclick="closeKeyModal()" style="font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;padding:.42rem .9rem;border-radius:8px;border:2px solid #E8DDD0;background:white;cursor:pointer;color:#6B5F4E">Cancel</button>
+      <button onclick="clearKey()" style="font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;padding:.38rem .82rem;border-radius:8px;border:2px solid #EF4444;background:white;cursor:pointer;color:#EF4444">🗑 Clear saved code</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ════════════ DATA ════════════
+const GS = [
+  { id:'narrative', name:'Narrative', icon:'📖', desc:'Tell a story', color:'#E85D3A',
+    tips:["Hook your reader in the first sentence — try action, dialogue, or a mystery!","Show don't tell: instead of 'scared', try 'her hands trembled'.","Build tension by slowing down the most exciting moment.","Give your character a clear problem. The harder, the better!","End with a twist, a lesson, or a memorable final image."],
+    starters:["Nobody believed me when I said…","The moment I opened the door, I knew…","It had been a perfectly normal day until…","Looking back now, I realise…","The last thing I expected was…"],
+    portions:[{id:'beginning',icon:'🚪',name:'Beginning',desc:'Hook & opening'},{id:'character',icon:'🧍',name:'Character',desc:'Who & why'},{id:'plot',icon:'⚡',name:'Plot/Conflict',desc:'Problem & action'},{id:'setting',icon:'🌍',name:'Setting',desc:'Place & mood'},{id:'ending',icon:'🏁',name:'Resolution',desc:'Solving it'}],
+    rubric:{beginning:[{label:'Structure & Hook'},{label:'Scene Establishment'},{label:'Character Introduction'}],character:[{label:'Character Traits Shown'},{label:'Dialogue & Voice'},{label:'Motivation & Growth'}],plot:[{label:'Conflict Clarity'},{label:'Tension & Pacing'},{label:'Plot Structure'}],setting:[{label:'Sensory Details'},{label:'Mood & Atmosphere'},{label:'Scene Transitions'}],ending:[{label:'Conflict Resolution'},{label:'Reader Satisfaction'},{label:'Character Reflection'}]},
+    structure:["Opening / Hook","Build-up","Problem or Conflict","Climax","Resolution & Reflection"],
+    purpose:"Your purpose is to entertain your reader and take them on a journey.",
+    checklist:["My opening sentence hooks the reader","I have introduced my main character clearly","My story has a clear problem or conflict","I have used dialogue to develop my characters","I described the setting using sensory details","My story has a satisfying ending"]
+  },
+  { id:'persuasive', name:'Persuasive', icon:'💬', desc:'Change minds', color:'#7C3AED',
+    tips:["State your opinion clearly in the very first sentence.","Use evidence and examples to back up every argument.","Acknowledge the other side — then explain why your view is stronger.","Use powerful words: 'Clearly', 'Without a doubt', 'The evidence shows'.","End with a call to action — tell readers exactly what to do."],
+    starters:["I strongly believe that…","The evidence clearly shows…","While some may argue that…","Consider this:","The most important reason is…"],
+    portions:[{id:'hook',icon:'🎯',name:'Hook & Claim',desc:'Your position'},{id:'evidence',icon:'📋',name:'Evidence',desc:'Arguments'},{id:'counter',icon:'⚖️',name:'Counter-Argument',desc:'Other view'},{id:'conclusion',icon:'📣',name:'Conclusion',desc:'Call to action'}],
+    rubric:{hook:[{label:'Structure & Conventions'},{label:'Clarity of Claim'},{label:'Reader Engagement'}],evidence:[{label:'Structure & Conventions'},{label:'Argument Development'},{label:'Evidence & Explanation'}],counter:[{label:'Structure & Conventions'},{label:'Acknowledging Other Views'},{label:'Strength of Rebuttal'}],conclusion:[{label:'Structure & Conventions'},{label:'Summary of Position'},{label:'Call to Action'}]},
+    structure:["Hook & State Your Position","Argument 1 + Evidence","Argument 2 + Evidence","Counter-Argument & Rebuttal","Conclusion & Call to Action"],
+    purpose:"Your purpose is to persuade your reader to agree with your opinion.",
+    checklist:["My opening clearly states my position","I have at least three separate arguments","Each argument is supported with evidence","I have addressed the counter-argument","I ended with a strong call to action"]
+  },
+  { id:'informative', name:'Informative', icon:'🔬', desc:'Inform — Problem & Solution', color:'#0F766E',
+    tips:["Follow the structure: Introduction (state the problem) → Explain the problem & its causes → Solutions → Conclusion (why solving it matters).","Write from FACTS, not opinions — your purpose is to inform, not persuade.","Your thesis states the topic, the main idea, and what you will explain.","Think about your audience (teacher, classmates, general reader) and why the information matters to them.","Use a real statistic or piece of research, and link your ideas with transition words."],
+    starters:["[Problem] is a significant issue caused by …","One of the main causes of … is …","According to research, around …% of …","One way to reduce … is to …","In conclusion, understanding … can …"],
+    portions:[{id:'intro',icon:'🎯',name:'Introduction',desc:'State the problem'},{id:'body',icon:'📊',name:'Explain the Problem',desc:'Causes & impact'},{id:'transitions',icon:'🔗',name:'Solutions',desc:'Practical solutions'},{id:'conclusion',icon:'✅',name:'Conclusion',desc:'Why it matters'}],
+    rubric:{intro:[{label:'Topic & Problem Stated Clearly'},{label:'Thesis (topic + main idea + what you will explain)'},{label:'Audience Awareness'}],body:[{label:'Causes Explained'},{label:'Facts & Evidence (not opinion)'},{label:'Impact Made Clear'}],transitions:[{label:'Solutions Are Practical'},{label:'Linked with Transition Words'},{label:'Stays Informative, Not Persuasive'}],conclusion:[{label:'Summary of Key Points'},{label:'Why Solving It Matters'},{label:'Sense of Closure'}]},
+    structure:["Introduction — introduce the topic & state the problem","Explanation of the Problem & its causes","Solutions","Conclusion — why solving the problem matters"],
+    purpose:"Your purpose is to INFORM, not persuade. Write from facts, not opinions.",
+    checklist:["My introduction introduces the topic and states the problem clearly","I explain the problem and its causes","I present clear, practical solutions","My conclusion summarises why solving the problem matters","My writing is based on facts, not opinions","I have shown audience awareness — who reads this and why it matters","My thesis states the topic, the main idea, and what I will explain","I have used transition words to link my ideas"],
+    thesisExamples:[
+      "As bullying becomes increasingly visible in school communities, it poses significant risks to students' mental health, academic performance, and sense of belonging. Through understanding its causes, acknowledging its widespread impact, and implementing thoughtful solutions, we can ensure that all students feel protected and valued.",
+      "Food waste is a growing global challenge, affecting the environment, economies, and communities worldwide. By uncovering the root causes, recognising the scale of its impact, and exploring practical and sustainable solutions, we can work toward a future where resources are valued and waste is significantly reduced."
+    ],
+    thesisFormulas:[
+      "One-sentence approach (shorter essays): [Problem] is a significant issue caused by [Cause], but it can be solved by implementing [Solution A] and [Solution B].",
+      "Two-sentence approach (complex topics): Sentence 1 — define the problem and its impact. Sentence 2 — propose the specific solution."
+    ]
+  },
+  { id:'descriptive', name:'Descriptive', icon:'🎨', desc:'Paint with words', color:'#B45309',
+    tips:["Use all five senses — sight, sound, smell, taste, and touch.","Similes and metaphors make descriptions vivid.","Vary sentence length — mix short punchy with longer flowing.","Choose precise adjectives instead of overused ones like 'nice'.","Create a strong mood — every detail should support the atmosphere."],
+    starters:["The air smelled of…","All around me, I could hear…","It was as if the whole world…","The colours exploded like…","In the distance, a soft…"],
+    portions:[{id:'opening',icon:'🌅',name:'Opening',desc:'First impression'},{id:'sensory',icon:'👁️',name:'Sensory Details',desc:'Sights & sounds'},{id:'mood',icon:'🌙',name:'Mood & Atmosphere',desc:'Feeling & tone'},{id:'closing',icon:'🌄',name:'Closing Image',desc:'Final picture'}],
+    rubric:{opening:[{label:'Structure & Conventions'},{label:'Opening Hook'},{label:'Subject Introduction'}],sensory:[{label:'Structure & Conventions'},{label:'Variety of Senses Used'},{label:'Figurative Language'}],mood:[{label:'Structure & Conventions'},{label:'Atmosphere & Tone'},{label:'Precise Word Choice'}],closing:[{label:'Structure & Conventions'},{label:'Final Impact'},{label:'Cohesion with Opening'}]},
+    structure:["Opening — first impression","Sensory Details (sights, sounds, smells)","Mood & Atmosphere","Closing Image"],
+    purpose:"Your purpose is to paint a vivid picture so the reader can see, hear and feel it.",
+    checklist:["I have used at least three different senses","I included at least one simile or metaphor","I used specific and interesting adjectives","I have varied my sentence lengths","My description creates a strong mood"]
+  },
+  { id:'poetry', name:'Poetry', icon:'🌸', desc:'Express in verse', color:'#BE185D',
+    tips:["Poetry doesn't have to rhyme — free verse can be powerful.","Every word counts — choose strong, unexpected words.","Line breaks are deliberate — they change how a poem feels.","Repetition can be powerful — try repeating a phrase.","Read your poem aloud as you write."],
+    starters:["I am the sound of…","You wouldn't notice unless…","Like a…, I…","In the quiet between…","The world hums with…"],
+    portions:[{id:'opening_lines',icon:'✨',name:'Opening Lines',desc:'First impression'},{id:'central_image',icon:'🖼️',name:'Central Image',desc:'Core metaphor'},{id:'voice',icon:'🎵',name:'Voice & Tone',desc:'Sound & rhythm'},{id:'closing_lines',icon:'🌟',name:'Closing Lines',desc:'Final impact'}],
+    rubric:{opening_lines:[{label:'Structure & Line Breaks'},{label:'Opening Imagery'},{label:'Reader Engagement'}],central_image:[{label:'Structure & Conventions'},{label:'Figurative Language'},{label:'Originality'}],voice:[{label:'Rhythm & Sound Patterns'},{label:'Distinctive Voice'},{label:'Word Choice'}],closing_lines:[{label:'Structure & Conventions'},{label:'Emotional Impact'},{label:'Sense of Resolution'}]},
+    structure:["Opening Lines","Central Image / Metaphor","Voice & Rhythm","Closing Lines"],
+    purpose:"Your purpose is to express a feeling or idea using carefully chosen words and images.",
+    checklist:["I have used at least one strong image or comparison","Each line has been carefully chosen","I have read it aloud to check how it sounds","I have used an interesting or unexpected angle","The poem has a clear feeling or message"]
+  },
+  { id:'summary', name:'Summary', icon:'📋', desc:'Condense main ideas', color:'#1E6BB8',
+    tips:["Start with the Burrito Fold: Identify → Verb → Finish Thought.","A summary shares main ideas — not every detail!","Keep the same tone as the original. No personal opinions!","Use a fact outline (3–6 key facts) before you write.","Use transitions like First, Next, Also, Finally."],
+    starters:["[Title] by [Author] describes…","[Title] explains how…","[Title] tells the story of…","[Title] gives information about…","[Title] shows that…"],
+    portions:[{id:'topic_sentence',icon:'📌',name:'Topic Sentence',desc:'Burrito fold'},{id:'facts_body',icon:'📝',name:'Fact Body',desc:'Facts & transitions'},{id:'full_summary',icon:'📋',name:'Full Summary',desc:'Whole paragraph'}],
+    rubric:{topic_sentence:[{label:'Identify — source clarity'},{label:'Verb — tone & purpose'},{label:'Finish Thought — main idea'}],facts_body:[{label:'Fact accuracy & relevance'},{label:'Transition words used'},{label:'Objective tone — no opinion'}],full_summary:[{label:'Topic sentence strength'},{label:'Fact coverage & flow'},{label:'Accuracy & objectivity'}]},
+    structure:["Topic Sentence (Burrito Fold)","Key Facts with Transitions","Closing Sentence"],
+    purpose:"Your purpose is to retell the main ideas accurately and objectively — no opinions.",
+    checklist:["My topic sentence uses Identify + Verb + Finish Thought","My summary has no personal opinions","I have included 3–6 key facts from the original","I have used transition words between ideas","My summary keeps the same tone as the original"]
+  }
+];
+const VERBS=['tells','describes','explains','gives','shows','compares','presents','illustrates','explores','identifies'];
+
+// Fallback (offline) sentence stems per genre — used when no AI code, generic but topic-aware via prefix
+const FALLBACK_STEMS = {
+  narrative:{
+    "Get started":["It all began when…","Without warning, …","I had never expected …"],
+    "Show, don't tell":["My heart pounded as …","Her hands trembled because …","The room fell silent when …"],
+    "Build the problem":["Everything changed the moment …","The trouble started because …","If only I had known that …"],
+    "End it well":["Looking back now, I realise …","From that day on, …","And that is how …"]
+  },
+  persuasive:{
+    "State your opinion":["I strongly believe that …","Without a doubt, …","It is clear that …"],
+    "Give a reason":["One important reason is …","The evidence shows that …","For example, …"],
+    "Answer the other side":["Some people argue that …, however …","While others may think …, the truth is …"],
+    "Call to action":["This is why we must …","We should all …","It is time to …"]
+  },
+  informative:{
+    "Introduction / state the problem":["[Problem] is a significant issue caused by ____, but it can be reduced by ____ and ____.","As ____ becomes increasingly common, it poses serious risks to ____, ____ and ____.","____ is a growing problem caused by ____. By understanding the causes, recognising the impact and exploring solutions, we can ____."],
+    "Explaining the problem & its causes":["One of the main causes of ____ is ____, because ____.","____ often happens when ____.","According to ____, around ____% of ____, which shows ____.","The impact of ____ is serious because it can lead to ____."],
+    "Presenting solutions":["One way to reduce ____ is to ____, which helps by ____.","Another effective solution is ____. As a result, ____.","Schools, families and communities can also help by ____, so that ____."],
+    "Conclusion / why it matters":["In conclusion, understanding why ____ happens and acting on real solutions can ____.","By working together to ____, we can ensure that ____ feel ____ and ____."]
+  },
+  descriptive:{
+    "Open with a sense":["The air smelled of …","All around me I could hear …","Before me stretched …"],
+    "Use a comparison":["It was as if …","… like a …","The … shimmered like …"],
+    "Build the mood":["A heavy silence …","Everything felt …","The light slowly …"],
+    "Close the image":["At last, …","As I turned to leave, …","The final thing I noticed was …"]
+  },
+  poetry:{
+    "Open the poem":["I am the …","In the quiet between …","You wouldn't notice unless …"],
+    "Make an image":["Like a … , I …","The world hums with …","Soft as … , the …"],
+    "Find a rhythm":["Again and again, …","Slowly, slowly, …","Here … there … everywhere …"],
+    "Close the poem":["And so I …","Until at last …","This is how …"]
+  },
+  summary:{
+    "Topic sentence":["[Title] by [Author] describes …","[Title] explains how …","[Title] shows that …"],
+    "First fact":["First, the text states that …","To begin, …","The piece opens by explaining …"],
+    "Add facts":["Next, …","Also, …","In addition, …"],
+    "Finish":["Finally, …","Overall, the text …","In short, …"]
+  }
+};
+
+// Topic-specific informative stem banks (from the Support Prompts resource)
+const INFORMATIVE_TOPIC_STEMS = {
+  bullying:{
+    match:["bully","bullies","bullying"],
+    label:"Bullying",
+    groups:{
+      "Introduction / Thesis":["As bullying becomes increasingly common in school communities, it poses serious risks to students' ____, ____ and ____.","Bullying is a significant problem in schools today, affecting ____. By understanding its causes, recognising its impact and exploring practical solutions, we can ____.","Bullying is a harmful issue caused by ____, but it can be reduced by ____ and ____."],
+      "Explaining the problem":["One of the main causes of bullying is ____, because ____.","Bullying often happens when ____.","According to ____, around ____% of students experience bullying, which shows ____.","The impact of bullying is serious because it can lead to ____."],
+      "Presenting solutions":["One way to reduce bullying is to ____, which helps by ____.","Another effective solution is ____. As a result, ____.","Schools can also tackle bullying by ____, so that ____."],
+      "Conclusion":["In conclusion, understanding why bullying happens and acting on real solutions can ____.","By working together to ____, we can ensure that all students feel ____ and ____."]
+    }
+  },
+  obesity:{
+    match:["obesity","obese","overweight","weight"],
+    label:"Obesity",
+    groups:{
+      "Introduction / Thesis":["Childhood obesity is a growing global issue, affecting children's ____, ____ and ____.","Obesity is an increasing health problem caused by ____. By uncovering the root causes, understanding the scale of the problem and exploring solutions, we can ____.","Obesity is a significant health issue mainly caused by ____, which can be improved by ____ and ____."],
+      "Explaining the problem":["One major cause of obesity is ____, because ____.","Obesity often develops when ____.","Health data shows that ____, which highlights how serious the problem is.","The impact of obesity is concerning because it can lead to ____."],
+      "Presenting solutions":["One way to reduce obesity is to ____, which helps by ____.","Another practical solution is ____. As a result, ____.","Schools and families can also help by ____, so that ____."],
+      "Conclusion":["In conclusion, understanding the causes of obesity and acting on healthy solutions can ____.","By encouraging ____ and ____, we can work toward a future where children are ____."]
+    }
+  },
+  socialmedia:{
+    match:["social media","social-media","screen","online","internet","phone","platform"],
+    label:"Social Media Misuse",
+    groups:{
+      "Introduction / Thesis":["As social media use grows, the misuse of these platforms poses real risks to young people's ____, ____ and ____.","Social media misuse is a growing problem caused by ____. By understanding the causes, recognising the impact and exploring solutions, we can ____.","Social media misuse is a significant issue mainly caused by ____, which can be reduced by ____ and ____."],
+      "Explaining the problem":["One of the main causes of social media misuse is ____, because ____.","Social media is often misused when ____.","Research suggests that ____, which shows how widespread the problem is.","The impact of social media misuse is serious because it can lead to ____."],
+      "Presenting solutions":["One way to reduce social media misuse is to ____, which helps by ____.","Another effective solution is ____. As a result, ____.","Schools, parents and platforms can also help by ____, so that ____."],
+      "Conclusion":["In conclusion, understanding why social media is misused and applying sensible solutions can ____.","By promoting ____ and ____, we can create a safer online world where young people feel ____."]
+    }
+  }
+};
+// Match a topic string to a built-in informative bank, else null
+function matchInformativeTopic(topic){
+  if(!topic) return null;
+  const t=topic.toLowerCase();
+  for(const key in INFORMATIVE_TOPIC_STEMS){
+    if(INFORMATIVE_TOPIC_STEMS[key].match.some(m=>t.includes(m))) return INFORMATIVE_TOPIC_STEMS[key];
+  }
+  return null;
+}
+
+// ════════════ AI HELPER (Cloudflare Worker proxy — never client-side keys) ════════════
+const WORKER_URL = "https://writers-workshop2.asilivirtualschool.workers.dev";
+function getKey(){ return localStorage.getItem('ww_apikey') || ''; }
+async function ai(sys, msg){
+  const code = getKey();
+  if (!code) return null; // no code → fall back to offline stems / message
+  const r = await fetch(WORKER_URL, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ sys, msg, password:code })
+  });
+  if (!r.ok){
+    let err={}; try{ err=await r.json(); }catch(e){}
+    if (r.status===401 || err.error==='WRONG_PASSWORD'){ openKeyModal(); throw new Error("That AI class code isn't right — please check with your teacher."); }
+    throw new Error("Feedback service error "+r.status+(err.error?": "+err.error:""));
+  }
+  const d = await r.json();
+  if (!d.text) throw new Error("No text in response.");
+  return d.text;
+}
+function parseAIJSON(raw){
+  if (raw==null) return null;
+  let s = raw.replace(/```json/gi,'').replace(/```/g,'').trim();
+  const a=s.indexOf('{'), b=s.lastIndexOf('}');
+  if (a!==-1 && b!==-1 && b>a) s=s.slice(a,b+1);
+  try{ return JSON.parse(s); }catch(e){ return null; }
+}
+
+// ════════════ API KEY MODAL ════════════
+function openKeyModal(){ document.getElementById('apikeyOverlay').style.display='flex'; setTimeout(()=>document.getElementById('akField').focus(),100); }
+function closeKeyModal(){ document.getElementById('apikeyOverlay').style.display='none'; }
+function saveKey(){
+  const v=document.getElementById('akField').value.trim();
+  if(!v){ toast('Please type the class code','⚠️','warn'); return; }
+  localStorage.setItem('ww_apikey', v); updateKeyBtn(); closeKeyModal(); toast('AI connected! ✨','🔑','ok');
+}
+function clearKey(){ localStorage.removeItem('ww_apikey'); document.getElementById('akField').value=''; updateKeyBtn(); toast('Code cleared','🗑'); closeKeyModal(); }
+function updateKeyBtn(){
+  const b=document.getElementById('keyBtn');
+  if(getKey()){ b.className='key-btn set'; b.textContent='🔑 AI Connected'; }
+  else{ b.className='key-btn unset'; b.textContent='🔑 AI Code'; }
+}
+
+// ════════════ TABS ════════════
+function goTab(t){
+  ['Write','Summary'].forEach(id=>{
+    const p=document.getElementById('p'+id), m=document.getElementById('m'+id);
+    if(p) p.style.display = t===id?'block':'none';
+    if(m) m.classList.toggle('on', t===id);
+  });
+}
+// Bring the student's draft down into the read-aloud transcript box
+function pullDraftIntoCoach(){
+  const draft=document.getElementById('draftArea').value.trim();
+  if(!draft){ toast('Write a draft above first! ✏️','⚠️','warn'); return; }
+  document.getElementById('txBox').value = draft;
+  toast('Your draft is ready to read aloud 🎙️','✅','ok');
+}
+
+// ════════════ LEARNER PROFILE (CAT4 bias + NGRT vs real age) ════════════
+// The student PICKS their CAT4 strength (no scores). Support is banded on the
+// gap between their NGRT reading age and their real (chronological) age.
+let pickedBias = ''; // '', 'verbal', 'non-verbal', 'even'
+function pickBias(b){
+  pickedBias = b;
+  document.querySelectorAll('.bias-btn').forEach(el=>el.classList.toggle('on', el.dataset.bias===b));
+  updateProfileReadout();
+}
+function readProfile(){
+  const num=id=>{ const v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v; };
+  const ngrt=num('ngrtAge'), realAge=num('realAge');
+  const bias = pickedBias || null;
+  const nonVerbalBias = (bias==='non-verbal');
+  const has = !!bias;
+  // Reading gap = reading age − real age (negative ⇒ reading behind their age)
+  let gap=null, readingBand=null;
+  if(ngrt!==null && realAge!==null){
+    gap = +(ngrt - realAge).toFixed(1);
+    if(gap <= -2)      readingBand='well below';
+    else if(gap <= -1) readingBand='below';
+    else if(gap <  1)  readingBand='at';
+    else               readingBand='above';
+  } else if(ngrt!==null){
+    // Only a reading age given — fall back to a Year 5–6 expectation (~10.5)
+    gap = +(ngrt - 10.5).toFixed(1);
+    if(ngrt < 9)        readingBand='well below';
+    else if(ngrt < 10)  readingBand='below';
+    else if(ngrt <= 11.5) readingBand='at';
+    else                readingBand='above';
+  }
+  // Scaffolding level 1 (lightest) → 3 (most supported)
+  let scaffold=1;
+  if(readingBand==='below') scaffold=2;
+  if(readingBand==='well below') scaffold=3;
+  if(nonVerbalBias && (readingBand==='below'||readingBand==='well below')) scaffold=3; // the key combination
+  if(nonVerbalBias && readingBand==='at') scaffold=Math.max(scaffold,2);
+  return { has, ngrt, realAge, gap, bias, nonVerbalBias, readingBand, scaffold };
+}
+// Live readout under the login fields
+function updateProfileReadout(){
+  const p=readProfile();
+  const el=document.getElementById('profileReadout');
+  if(!p.has && p.ngrt===null){ el.innerHTML=''; return; }
+  const bits=[];
+  if(p.bias){
+    const nice={'non-verbal':'Non-Verbal / Spatial strength','verbal':'Verbal strength','even':'Balanced profile'}[p.bias];
+    bits.push('<span class="pr-bias">🧠 '+nice+'</span>');
+  }
+  if(p.ngrt!==null && p.realAge!==null){
+    const sign = p.gap>0?'+':'';
+    bits.push('<span class="pr-bias">📖 Reading '+p.ngrt.toFixed(1)+' vs age '+p.realAge.toFixed(1)+' ('+sign+p.gap+' yrs · '+p.readingBand+')</span>');
+  } else if(p.ngrt!==null){
+    bits.push('<span class="pr-bias">📖 Reading age '+p.ngrt.toFixed(1)+' ('+p.readingBand+' expected)</span>');
+  }
+  if(p.nonVerbalBias && (p.readingBand==='below'||p.readingBand==='well below')){
+    bits.push('<div style="margin-top:.3rem;color:#FCD34D">✓ Extra visual scaffolds and simpler stems will be turned on for you.</div>');
+  }
+  el.innerHTML=bits.join('');
+}
+// Build a plain-language instruction block for the AI based on the profile
+function profileSupportBrief(p){
+  if(!p || (!p.has && p.ngrt===null)) return '';
+  const lines=['STUDENT LEARNING PROFILE — adapt the support to it:'];
+  if(p.bias==='non-verbal') lines.push('- CAT4 shows a NON-VERBAL / SPATIAL bias (Verbal is weaker than Non-Verbal/Spatial). This student reasons well with patterns, pictures and structure but finds wordy language harder.');
+  else if(p.bias==='verbal') lines.push('- CAT4 shows a VERBAL strength.');
+  else if(p.bias==='even') lines.push('- CAT4 profile is fairly balanced.');
+  if(p.ngrt!==null && p.realAge!==null){
+    const sign=p.gap>0?'+':'';
+    lines.push('- NGRT reading age is '+p.ngrt.toFixed(1)+' years against a real age of '+p.realAge.toFixed(1)+' ('+sign+p.gap+' years — '+p.readingBand+' their age).');
+  } else if(p.ngrt!==null){
+    lines.push('- NGRT reading age is about '+p.ngrt.toFixed(1)+' years ('+p.readingBand+' the Year 5–6 expectation).');
+  }
+  if(p.scaffold>=3){
+    lines.push('SUPPORT RULES (high scaffold): Use very short, simple sentence stems. Keep vocabulary at or below a reading age of '+(p.ngrt?Math.max(7,Math.floor(p.ngrt)):8)+'. Lean on VISUAL and STRUCTURAL scaffolding — describe a clear writing frame, use ordering words (First, Next, Then, Last), word banks, and one idea per stem. Avoid long or abstract wording.');
+  } else if(p.scaffold===2){
+    lines.push('SUPPORT RULES (medium scaffold): Keep stems short and concrete. Add some structural cues (a simple frame, ordering words). Keep vocabulary accessible.');
+  }
+  if(p.nonVerbalBias){
+    lines.push('NON-VERBAL ADAPTATION: Because of the non-verbal/spatial strength alongside a reading age behind their real age, frame each stem around a clear structure or picture the student can hold in their head (a sequence, a map of the paragraph, a "fill-the-frame" pattern) rather than abstract verbal cues.');
+  }
+  return lines.join('\n');
+}
+
+// ════════════ LOGIN ════════════
+let currentUser = null; // { name, topic, genre, profile }
+let cg = GS[0];
+
+function renderGenrePick(){
+  document.getElementById('genrePick').innerHTML = GS.map((g,i)=>
+    `<div class="gp-card ${i===0?'on':''}" data-gid="${g.id}" onclick="pickGenre('${g.id}')">
+       <div class="gp-icon">${g.icon}</div>
+       <div class="gp-name">${g.name}</div>
+       <div class="gp-desc">${g.desc}</div>
+     </div>`).join('');
+}
+let pickedGenre = GS[0].id;
+function pickGenre(id){
+  pickedGenre = id;
+  document.querySelectorAll('.gp-card').forEach(c=>c.classList.toggle('on', c.dataset.gid===id));
+}
+function doStudentLogin(){
+  const name=document.getElementById('studentName').value.trim();
+  const topic=document.getElementById('topicTitle').value.trim();
+  const err=document.getElementById('loginError');
+  if(!name || !topic || !pickedGenre){ err.classList.add('show'); return; }
+  err.classList.remove('show');
+  const code=document.getElementById('aiCode').value.trim();
+  if(code) localStorage.setItem('ww_apikey', code);
+  const profile=readProfile();
+  currentUser = { name, topic, genre:pickedGenre, profile };
+  cg = GS.find(g=>g.id===pickedGenre) || GS[0];
+  enterApp();
+}
+function enterApp(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+  document.getElementById('userInfo').style.display='flex';
+  document.getElementById('userNameDisp').textContent = currentUser.name;
+  // Banners
+  document.getElementById('bannerName').textContent = '🧑‍🎓 '+currentUser.name;
+  document.getElementById('bannerTopic').textContent = '📝 '+currentUser.topic;
+  document.getElementById('bannerGenre').textContent = cg.icon+' '+cg.name;
+  // Profile chip in topbar
+  const pc=document.getElementById('profileChip');
+  const p=currentUser.profile;
+  if(p && (p.has || p.ngrt!==null)){
+    const t=[];
+    if(p.bias==='non-verbal') t.push('NV bias');
+    else if(p.bias==='verbal') t.push('V strength');
+    if(p.ngrt!==null) t.push('RA '+p.ngrt.toFixed(1));
+    if(p.scaffold>=3) t.push('🪜🪜🪜');
+    else if(p.scaffold===2) t.push('🪜🪜');
+    pc.textContent='🧭 '+t.join(' · ');
+    pc.style.display='inline-block';
+  } else { pc.style.display='none'; }
+  document.getElementById('hdTopic').textContent = currentUser.topic;
+  document.getElementById('supTopicLbl').textContent = currentUser.topic;
+  document.getElementById('pushTopicLbl').textContent = currentUser.topic;
+  // Apply genre to write tab
+  applyGenre(cg);
+  // Coach defaults
+  document.getElementById('sName').value = currentUser.name;
+  document.getElementById('sDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('gSelect').value = cg.id==='summary'?'narrative':cg.id;
+  if (cg.id!=='summary') document.getElementById('gSelect').value = cg.id;
+  updatePortions();
+  initSummary();
+  updateKeyBtn();
+  // Summary only appears when Summary is the chosen genre; otherwise there is no Summary tab.
+  const isSummary = (cg.id==='summary');
+  document.getElementById('mSummary').style.display = isSummary ? '' : 'none';
+  document.getElementById('mWrite').style.display    = isSummary ? 'none' : '';
+  // With only one mode active the tab bar is redundant — hide it.
+  document.getElementById('mainTabs').style.display  = 'none';
+  goTab(isSummary ? 'Summary' : 'Write');
+  if(!getKey()) setTimeout(()=>toast('Add your AI code for live feedback & support.','⚙️'),900);
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('studentName').value='';
+  document.getElementById('topicTitle').value='';
+  document.getElementById('aiCode').value='';
+  ['ngrtAge','realAge'].forEach(id=>{const e=document.getElementById(id); if(e) e.value='';});
+  pickBias('');
+  document.getElementById('profileReadout').innerHTML='';
+}
+
+function applyGenre(g){
+  document.documentElement.style.setProperty('--gc', g.color);
+  document.getElementById('heroIcon').textContent = g.icon;
+  document.getElementById('heroTitle').textContent = g.name+' Writing';
+  document.getElementById('tipGenreName').textContent = g.name;
+  document.getElementById('tipsList').innerHTML = g.tips.map(t=>`<div class="tip-row"><div class="tip-dot"></div><span>${t}</span></div>`).join('');
+  document.getElementById('starterPills').innerHTML = g.starters.map(s=>
+    `<button class="dpill" onclick="insertStarter(this.textContent)">${s}</button>`).join('');
+  // Purpose note
+  document.getElementById('purposeNote').textContent = g.purpose || '';
+  // Structure strip
+  const strip = document.getElementById('structStrip');
+  if(g.structure && g.structure.length){
+    strip.innerHTML = g.structure.map((s,i)=>
+      `<div class="struct-step"><div class="ss-n">${i+1}</div><div class="ss-t">${s}</div></div>`+
+      (i<g.structure.length-1?'<div class="struct-arrow">→</div>':'')).join('');
+    document.getElementById('structureCard').style.display='';
+  } else { document.getElementById('structureCard').style.display='none'; }
+  // Thesis examples + formulas (informative)
+  const tb = document.getElementById('thesisBox');
+  if(g.thesisExamples && g.thesisExamples.length){
+    tb.style.display='block';
+    tb.innerHTML =
+      '<div class="thesis-lbl">📝 Thesis statement — states the topic, the main idea, and what you will explain</div>'+
+      g.thesisExamples.map(e=>`<div class="thesis-ex">${e}</div>`).join('')+
+      (g.thesisFormulas? g.thesisFormulas.map(f=>`<div class="thesis-formula">${f}</div>`).join('') : '');
+  } else { tb.style.display='none'; tb.innerHTML=''; }
+  // Success checklist
+  renderChecklist(g);
+}
+function renderChecklist(g){
+  const list=document.getElementById('checklist');
+  const items=g.checklist||[];
+  document.getElementById('ckTotal').textContent = items.length;
+  document.getElementById('ckCount').textContent = 0;
+  list.innerHTML = items.map((c,i)=>
+    `<div class="ck-row" onclick="toggleCk(${i})"><input type="checkbox" id="ck${i}" onclick="event.stopPropagation();toggleCk(${i},true)"><label for="ck${i}">${c}</label></div>`).join('');
+}
+function toggleCk(i, fromBox){
+  const box=document.getElementById('ck'+i);
+  if(!fromBox) box.checked=!box.checked;
+  box.closest('.ck-row').classList.toggle('done', box.checked);
+  const done=document.querySelectorAll('#checklist input:checked').length;
+  document.getElementById('ckCount').textContent=done;
+}
+function insertStarter(s){
+  const a=document.getElementById('draftArea');
+  const p=a.selectionStart, before=a.value.substring(0,p);
+  const ins=(before && !before.endsWith('\n') && before.trim())? '\n'+s+' ' : s+' ';
+  a.value=before+ins+a.value.substring(p);
+  a.focus(); a.selectionStart=a.selectionEnd=p+ins.length; countWords();
+}
+function countWords(){
+  const t=document.getElementById('draftArea').value.trim();
+  document.getElementById('wc').textContent = (t?t.split(/\s+/).length:0)+' words';
+}
+
+// ════════════ SUPPORT (sentence stems by topic + genre) ════════════
+function offlineStemsFor(g, topic){
+  // Informative: prefer a built-in topic bank (bullying/obesity/social media), else generic problem-solution
+  let base;
+  if(g.id==='informative'){
+    const hit = matchInformativeTopic(topic);
+    if(hit){
+      toast('Loaded Problem–Solution stems for "'+hit.label+'"','🪜','ok');
+      base = { groups: Object.entries(hit.groups).map(([label,stems])=>({label,stems})) };
+    }
+  }
+  if(!base) base = { groups: Object.entries(FALLBACK_STEMS[g.id]||FALLBACK_STEMS.narrative).map(([label,stems])=>({label,stems})) };
+  // For high-scaffold (non-verbal bias + low reading age) add a simple visual writing frame + word bank
+  const p = currentUser && currentUser.profile;
+  if(p && p.scaffold>=3){
+    base.frame = (g.structure||['Beginning','Middle','End']).map((s,i)=>({n:i+1, label:s}));
+    base.wordBank = WORD_BANKS[g.id] || WORD_BANKS.narrative;
+  }
+  return base;
+}
+// Simple, picture-able connective / ordering word banks for high-scaffold learners
+const WORD_BANKS = {
+  narrative:['First','Then','Next','Suddenly','After that','In the end'],
+  persuasive:['I think','Because','Also','Another reason','So','That is why'],
+  informative:['First','One cause is','Also','One way to help is','Finally','This matters because'],
+  descriptive:['I can see','I can hear','It feels like','It smells like','All around','At last'],
+  poetry:['I am','Like a','Soft as','Again and again','In the quiet','And so'],
+  summary:['This is about','First','Next','Also','Finally','In short']
+};
+// Collapse / expand an open panel (sentence stems, push challenges) once it is showing
+function togglePanel(id){
+  const panel=document.getElementById(id);
+  if(!panel.classList.contains('open')) return;
+  panel.classList.toggle('collapsed');
+}
+async function getSupport(){
+  supportUsed=true;
+  const panel=document.getElementById('supportPanel');
+  const body=document.getElementById('supportBody');
+  panel.classList.add('open');
+  panel.classList.remove('collapsed');
+  const btn=document.getElementById('supportBtn');
+  body.innerHTML = '<div class="stem-loading"><div class="spinner"></div><p style="font-size:.84rem;font-weight:700;color:#065F46">Building sentence stems for your topic…</p></div>';
+  btn.disabled=true;
+
+  const draft = document.getElementById('draftArea').value.trim();
+  const topic = currentUser?currentUser.topic:'';
+  const p = currentUser && currentUser.profile;
+  const brief = profileSupportBrief(p);
+  try{
+    const sys = [
+      'You are a warm primary-school writing support coach for Year 5-6 students (NZ English Level 3).',
+      'Your job is to give SENTENCE STEMS (sentence beginnings the student can finish) for a '+cg.name+' piece about the given topic.',
+      cg.structure? ('Follow this text structure and create one group of stems for each stage: '+cg.structure.join(' → ')+'.') : 'Group them into 3-4 helpful stages of the writing.',
+      cg.id==='informative'? 'This is informative Problem–Solution writing: stems must lead the student to write from FACTS not opinions, and to inform rather than persuade. Use blanks like ____ where the student inserts a fact.' : '',
+      'Stems must be specific to BOTH the genre and the exact topic so they are easy to use.',
+      'Each stem is only a sentence beginning the student completes. Never write the whole sentence.',
+      brief? brief : 'Keep vocabulary simple for 10-year-olds.',
+      (p && p.scaffold>=3)? 'Because this is a high-support learner, ALSO include a "frame" array (a numbered writing frame, one box per stage with a short label) and a "wordBank" array of 6 simple connecting/ordering words they can picture.' : '',
+      'Return ONLY valid JSON, no markdown, no code fences, shaped exactly as:',
+      (p && p.scaffold>=3)
+        ? '{"groups":[{"label":"","stems":["",""]}],"frame":[{"n":1,"label":""}],"wordBank":["",""]}'
+        : '{"groups":[{"label":"","stems":["","",""]}]}',
+      'Provide 3 to 4 groups, each with 2 to 4 stems.'
+    ].filter(Boolean).join(' ');
+    const msg = [
+      'Genre: '+cg.name,
+      'Topic / title: '+topic,
+      cg.structure? ('Required structure: '+cg.structure.join(' → ')) : '',
+      draft? ('What the student has written so far: '+draft.substring(0,600)) : 'The student has not written much yet — give starting stems.'
+    ].filter(Boolean).join('\n');
+
+    const raw = await ai(sys, msg);
+    let data = raw!==null ? parseAIJSON(raw) : null;
+    if(!data || !data.groups){
+      data = offlineStemsFor(cg, topic);
+      if(raw===null && !(cg.id==='informative'&&matchInformativeTopic(topic))) toast('Showing offline stems — add your AI code for topic-specific ones.','🪜');
+    }
+    renderStems(body, data, 'sup');
+  }catch(e){
+    renderStems(body, offlineStemsFor(cg, topic), 'sup');
+    toast('Showing offline stems ('+e.message+')','🪜','warn');
+  }
+  btn.disabled=false;
+}
+// Banner shown atop a support panel describing the active adaptation
+function supportAdaptBanner(){
+  const p = currentUser && currentUser.profile;
+  if(!p || (!p.has && p.ngrt===null)) return '';
+  const tags=[];
+  if(p.bias==='non-verbal') tags.push('Non-Verbal/Spatial strength');
+  if(p.ngrt!==null) tags.push('reading age '+p.ngrt.toFixed(1));
+  if(p.scaffold>=3) tags.push('extra visual support on');
+  else if(p.scaffold===2) tags.push('simplified support on');
+  if(!tags.length) return '';
+  return '<div class="sp-adapt">🧭 Tuned to your profile: '+tags.join(' · ')+'</div>';
+}
+function renderStems(container, data, scope){
+  let html = supportAdaptBanner();
+  // Visual writing frame (high-scaffold only)
+  if(data.frame && data.frame.length){
+    html += '<div class="frame-lbl">🗺️ Your writing frame — fill each box in order</div><div class="frame-strip">'+
+      data.frame.map(f=>`<div class="frame-box"><div class="fb-n">${f.n}</div><div class="fb-t">${f.label}</div></div>`).join('')+'</div>';
+  }
+  // Word bank (high-scaffold only)
+  if(data.wordBank && data.wordBank.length){
+    html += '<div class="frame-lbl">🧰 Word bank — tap to drop a connecting word in</div><div class="wordbank">'+
+      data.wordBank.map(w=>`<button class="wb-chip" onclick="useWord(this,'${scope}')">${escAttr(w)}</button>`).join('')+'</div>';
+  }
+  html +=
+    '<p class="sp-intro">🪜 Tap any stem to drop it into your writing, then finish the sentence in your own words.</p>' +
+    data.groups.map(g=>
+      `<div class="stem-group">
+         <div class="stem-group-lbl">▸ ${g.label}</div>
+         <div class="stem-chips">${g.stems.map(s=>
+           `<button class="stem-chip" onclick="useStem(this, '${scope}')"><span class="si">✏️</span><span>${escAttr(s)}</span></button>`).join('')}</div>
+       </div>`).join('');
+  container.innerHTML = html;
+}
+function escAttr(s){ return s.replace(/'/g,'&#39;').replace(/"/g,'&quot;'); }
+function useStem(btn, scope){
+  const text = btn.querySelector('span:last-child').textContent;
+  const targetId = scope==='sum' ? 'sumDraft' : 'draftArea';
+  const a=document.getElementById(targetId);
+  const p=a.selectionStart, before=a.value.substring(0,p);
+  const ins=(before && !before.endsWith('\n') && before.trim())? '\n'+text+' ' : text+' ';
+  a.value=before+ins+a.value.substring(p);
+  a.focus(); a.selectionStart=a.selectionEnd=p+ins.length;
+  if(scope==='sum') sumWC(); else countWords();
+  toast('Stem added — now finish it! ✏️','🪜','ok');
+}
+// Insert a word-bank word inline at the cursor (no forced new line)
+function useWord(btn, scope){
+  const text = btn.textContent.trim();
+  const targetId = scope==='sum' ? 'sumDraft' : 'draftArea';
+  const a=document.getElementById(targetId);
+  const p=a.selectionStart, before=a.value.substring(0,p);
+  const ins=(before && !/\s$/.test(before) && before.length)? ' '+text+' ' : text+' ';
+  a.value=before+ins+a.value.substring(p);
+  a.focus(); a.selectionStart=a.selectionEnd=p+ins.length;
+  if(scope==='sum') sumWC(); else countWords();
+}
+
+// ════════════ PUSH (challenge cards) ════════════
+async function getPush(){
+  pushUsed=true;
+  const panel=document.getElementById('pushPanel');
+  const body=document.getElementById('pushBody');
+  panel.classList.add('open');
+  panel.classList.remove('collapsed');
+  const btn=document.getElementById('pushBtn');
+  body.innerHTML = '<div class="stem-loading"><div class="spinner"></div><p style="font-size:.84rem;font-weight:700;color:#5B21B6">Building challenges to push your writing…</p></div>';
+  btn.disabled=true;
+
+  const draft = document.getElementById('draftArea').value.trim();
+  const FALLBACK_PUSH = {
+    groups:[
+      {label:'Craft Challenge', text:'Add one figurative device (a simile, metaphor, or personification) that fits your topic.'},
+      {label:'Sentence Challenge', text:'Combine two short sentences using a connective like although, because, or while.'},
+      {label:'Vocabulary Challenge', text:'Swap two ordinary words for more precise, powerful ones.'},
+      {label:'Reader Challenge', text:'Add one line that makes your reader feel a strong emotion.'}
+    ]
+  };
+  try{
+    const sys=[
+      'You are a writing extension coach for confident Year 5-6 students (NZ English Level 3).',
+      'Give 3-4 short, specific PUSH challenges that stretch a student writing a '+cg.name+' piece on the given topic.',
+      'Each challenge names a craft move and is tied to the genre and topic. Keep it actionable and motivating.',
+      'Return ONLY valid JSON, no markdown, shaped exactly as:',
+      '{"groups":[{"label":"","text":""}]}',
+      'Provide 3 to 4 challenges.'
+    ].join(' ');
+    const msg=['Genre: '+cg.name,'Topic / title: '+(currentUser?currentUser.topic:''), draft?('Student writing so far: '+draft.substring(0,600)):'Not much written yet.'].join('\n');
+    const raw=await ai(sys,msg);
+    let data = raw!==null ? parseAIJSON(raw) : null;
+    if(!data || !data.groups){ data=FALLBACK_PUSH; if(raw===null) toast('Showing offline challenges — add your AI code for topic-specific ones.','🚀'); }
+    renderPush(body, data);
+  }catch(e){
+    renderPush(body, FALLBACK_PUSH);
+    toast('Showing offline challenges ('+e.message+')','🚀','warn');
+  }
+  btn.disabled=false;
+}
+function renderPush(container, data){
+  container.innerHTML =
+    '<p class="push-intro">🚀 Pick a challenge and weave it into your writing. Stretch yourself!</p>' +
+    data.groups.map(g=>
+      `<div class="push-challenge"><div class="pc-lbl">${g.label}</div><div class="pc-txt">${g.text}</div></div>`).join('');
+}
+
+// ════════════ WRITE FEEDBACK ════════════
+async function getWriteFeedback(){
+  const text=document.getElementById('draftArea').value.trim();
+  if(text.length<30){ toast('Please write at least a few sentences first! ✏️','⚠️','warn'); return; }
+  const btn=document.getElementById('fbBtn');
+  btn.disabled=true; btn.textContent='⏳ Coach is reading your writing…';
+  document.getElementById('fbResult').classList.add('open');
+  document.getElementById('fbBody').innerHTML='<div class="spin-wrap"><div class="spinner"></div><p>Reading carefully…</p></div>';
+  document.getElementById('fbAfterBar').style.display='none';
+  try{
+    const sys=[
+      'You are a warm encouraging writing coach for Year 5-6 students (NZ English Level 3).',
+      'Give honest specific actionable feedback in 3 short sections.',
+      'Always quote 1-2 actual words or phrases from the student writing.',
+      'Use exactly these three headings, each on its own line starting with ##: ## What is Working, ## Look Closer At, ## One Thing to Try Next.',
+      'Keep language simple for 10-year-olds. Be specific not generic. Stay focused on the '+cg.name+' genre and the topic.',
+      cg.structure? ('Check the writing against this expected structure: '+cg.structure.join(' → ')+'. Notice any stage that is missing or weak.') : '',
+      cg.id==='informative'? 'This is informative Problem–Solution writing. Check it is based on FACTS not opinions and that it informs rather than persuades. Check the thesis names the topic, the main idea, and what will be explained.' : '',
+      (currentUser&&currentUser.profile)? ('Pitch your language to this learner. '+profileSupportBrief(currentUser.profile)) : ''
+    ].filter(Boolean).join(' ');
+    const msg=['Writing type: '+cg.name,'Topic: '+(currentUser?currentUser.topic:''), cg.structure?('Expected structure: '+cg.structure.join(' → ')):'', 'Student draft: '+text].filter(Boolean).join('\n');
+    const raw = await ai(sys, msg);
+    const out = raw!==null ? raw : offlineFeedback(text, cg);
+    document.getElementById('fbBody').innerHTML = formatFeedback(out);
+    lastWriteFB = { text, feedback: out, aiUsed: raw!==null };
+    document.getElementById('fbAfterBar').style.display='flex';
+    if(raw===null) toast('Offline feedback shown — add your AI code for personalised coaching.','💬');
+  }catch(e){
+    const fb = offlineFeedback(text, cg);
+    document.getElementById('fbBody').innerHTML = formatFeedback(fb);
+    lastWriteFB = { text, feedback: fb, aiUsed: false };
+    document.getElementById('fbAfterBar').style.display='flex';
+    toast('Offline feedback ('+e.message+')','💬','warn');
+  }
+  btn.disabled=false; btn.textContent='🤖 Get my writing coach feedback';
+}
+function formatFeedback(raw){
+  // Turn "## Heading" into h4 and split paragraphs
+  return raw.split(/\n+/).map(line=>{
+    line=line.trim(); if(!line) return '';
+    if(line.startsWith('##')) return '<h4>'+line.replace(/^#+\s*/,'')+'</h4>';
+    return '<p>'+line+'</p>';
+  }).join('');
+}
+function offlineFeedback(text, g){
+  const wc=text.split(/\s+/).length;
+  return [
+    '## What is Working',
+    'You have made a good start with '+wc+' words of '+g.name.toLowerCase()+' writing. Keep going!',
+    '## Look Closer At',
+    'Re-read your draft aloud and check that each sentence is clear and complete.',
+    '## One Thing to Try Next',
+    'Try using one of the '+g.name+' tips above — for example, '+(g.tips[0]||'add a strong detail')+''
+  ].join('\n');
+}
+
+// ════════════ AUDIO COACH ════════════
+let selPor=null, isRec=false, recog=null, mRec=null, chunks=[], tInt=null, recSec=0, lastFB=null;
+let lastWriteFB=null;            // {text, feedback, aiUsed}
+let supportUsed=false, pushUsed=false; // whether the student opened Support / Push this session
+const SC={1:'sc1',2:'sc2',3:'sc3',4:'sc4'}, LC={1:'sl1',2:'sl2',3:'sl3',4:'sl4'}, LVL={1:'Beginning 🌱',2:'Developing 🌿',3:'Achieving 🌟',4:'Excelling ⭐'};
+
+function updatePortions(){
+  const gId=document.getElementById('gSelect').value;
+  const g=GS.find(x=>x.id===gId);
+  selPor=null;
+  document.getElementById('portionGrid').innerHTML = g.portions.map(p=>
+    `<div class="pbtn" data-pid="${p.id}" onclick="pickPortion('${p.id}')"><div class="pi">${p.icon}</div><div class="pn">${p.name}</div><div class="pd">${p.desc}</div></div>`).join('');
+}
+function pickPortion(id){
+  selPor=id;
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.toggle('on', b.dataset.pid===id));
+}
+function toggleRec(){ isRec?stopRec():startRec(); }
+function startRec(){
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+      mRec=new MediaRecorder(stream);chunks=[];
+      mRec.ondataavailable=e=>chunks.push(e.data);
+      mRec.onstop=()=>{const blob=new Blob(chunks,{type:'audio/webm'});const a=document.getElementById('aPlay');a.src=URL.createObjectURL(blob);a.style.display='block';stream.getTracks().forEach(t=>t.stop());};
+      mRec.start();
+    }).catch(()=>toast('Please allow microphone access.','🎙️','warn'));
+  }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){recog=new SR();recog.continuous=true;recog.interimResults=true;recog.lang='en-US';let ft='';
+    recog.onresult=ev=>{let it='';for(let i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)ft+=ev.results[i][0].transcript+' ';else it+=ev.results[i][0].transcript;}document.getElementById('txBox').value=ft+it;};
+    recog.onerror=()=>stopRec();recog.onend=()=>{if(isRec)recog.start();};recog.start();
+    document.getElementById('liveDot').style.display='inline-flex';}
+  isRec=true;recSec=0;
+  const ring=document.getElementById('micRing');ring.classList.add('rec');ring.textContent='🔴';
+  document.getElementById('stopBtn').style.display='inline-flex';
+  const rs=document.getElementById('recStat');rs.textContent='Recording… speak clearly!';rs.className='rec-stat live';
+  tInt=setInterval(()=>{recSec++;const m=Math.floor(recSec/60),s=recSec%60;document.getElementById('recTimer').textContent=m+':'+(s<10?'0':'')+s;},1000);
+}
+function stopRec(){
+  isRec=false;clearInterval(tInt);
+  if(recog){recog.stop();recog=null;}
+  if(mRec&&mRec.state!=='inactive')mRec.stop();
+  const ring=document.getElementById('micRing');ring.classList.remove('rec');ring.textContent='🎙️';
+  document.getElementById('stopBtn').style.display='none';document.getElementById('liveDot').style.display='none';
+  const rs=document.getElementById('recStat');rs.textContent='✓ Recording complete! Check transcript below.';rs.className='rec-stat';
+}
+function handleUpload(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const a=document.getElementById('aPlay');a.src=URL.createObjectURL(f);a.style.display='block';
+  document.getElementById('recStat').textContent='📁 "'+f.name+'" uploaded. Add your text in the transcript box.';
+}
+async function getCoachFeedback(){
+  const text=document.getElementById('txBox').value.trim();
+  if(text.length<15){ toast('Record yourself or type some text first!','🎙️','warn'); return; }
+  if(!selPor){ toast('Choose which part of your writing you are sharing!','📌','warn'); return; }
+  const gId=document.getElementById('gSelect').value;
+  const genre=GS.find(g=>g.id===gId);
+  const portion=genre.portions.find(p=>p.id===selPor);
+  const cats=genre.rubric[selPor];
+  if(!cats||cats.length<3){ toast('Could not load rubric. Try again.','⚠️','warn'); return; }
+  const btn=document.getElementById('coachBtn');
+  btn.disabled=true; btn.innerHTML='⏳ Your coach is reading…';
+  const rw=document.getElementById('coachResults'); rw.classList.add('open');
+  document.getElementById('rubBody').innerHTML='<tr><td colspan="3"><div class="spin-wrap"><div class="spinner"></div><p>Reading your '+portion.name+'…</p></div></td></tr>';
+  ['ovrTxt','nsEl'].forEach(id=>document.getElementById(id).textContent='');
+  document.getElementById('exEl').innerHTML='';
+  rw.scrollIntoView({behavior:'smooth',block:'start'});
+  try{
+    const guide={
+      narrative:'For narrative: look for a hook, show-not-tell details, dialogue revealing character, varied sentence lengths.',
+      persuasive:'For persuasive: clear position, arguments by strength, evidence per claim, counter-argument rebutted, call to action.',
+      informative:'For informative: topic sentence previewing content, subject vocabulary, specific facts, conclusion restating significance.',
+      descriptive:'For descriptive: multi-sensory details (3+ senses), simile/metaphor used purposefully, precise adjectives, consistent mood.',
+      poetry:'For poetry: deliberate line breaks, strong figurative image, distinctive voice, careful word choice.',
+      summary:'For summary: Identify + Verb + Finish Thought with no opinion, objective tone, key facts with transitions.'
+    };
+    const sys=[
+      'You are an expert warm writing coach for Year 5-6 students (NZ Level 3).',
+      guide[gId]||'',
+      'The student shared their '+portion.name+' from a '+genre.name+' piece.',
+      'Score three categories using integers 1 to 4 (1=Beginning 2=Developing 3=Achieving 4=Excelling).',
+      'Category 1 is '+cats[0].label+'. Category 2 is '+cats[1].label+'. Category 3 is '+cats[2].label+'.',
+      'Return ONLY valid JSON, no markdown, shaped exactly:',
+      '{"rubric":{"c1":{"score":0,"feedback":""},"c2":{"score":0,"feedback":""},"c3":{"score":0,"feedback":""}},"overall":"","exemplar":"","exemplar_note":"","next_step":""}',
+      'Each feedback field: 1-2 sentences quoting the student actual words.',
+      'overall: 2-3 warm sentences with specific words from the text.',
+      'exemplar: 4-6 sentence strong example of '+portion.name+' in '+genre.name+' on the same topic.',
+      'exemplar_note: one sentence naming the key craft move. next_step: one specific actionable thing with a mini example.',
+      'Always find something genuine to praise even at score 1.'
+    ].join(' ');
+    const msg=['Writing type: '+genre.name,'Section: '+portion.name,'Topic: '+(currentUser?currentUser.topic:''),'Student text: '+text].join('\n');
+    const raw=await ai(sys,msg);
+    const parsed = raw!==null ? parseAIJSON(raw) : offlineCoach(text,cats);
+    lastFB={parsed,genre,portion,cats,text};
+    renderCoach(parsed,genre,portion,cats);
+    if(raw===null) toast('Offline rubric shown — add your AI code for personalised coaching.','📊');
+  }catch(e){
+    const parsed=offlineCoach(text,cats);
+    lastFB={parsed,genre,portion,cats,text};
+    renderCoach(parsed,genre,portion,cats);
+    toast('Offline rubric ('+e.message+')','📊','warn');
+  }
+  btn.disabled=false; btn.innerHTML='📊 Get Detailed Coach Feedback';
+}
+function offlineCoach(text,cats){
+  return {rubric:{c1:{score:3,feedback:'A solid attempt — keep developing this.'},c2:{score:2,feedback:'Some good moments; add more detail here.'},c3:{score:3,feedback:'Good effort shown in your writing.'}},
+    overall:'Nice work getting your ideas down. Read it aloud and look for one place to add a vivid detail.',
+    exemplar:'(Add your AI class code to see a strong worked example here.)', exemplar_note:'',
+    next_step:'Pick one sentence and make it more precise by swapping a plain word for a powerful one.'};
+}
+function renderCoach(data,genre,portion,cats){
+  document.getElementById('rubTitle').textContent=genre.name+' — '+portion.name;
+  const r=data.rubric||{};
+  document.getElementById('rubBody').innerHTML=['c1','c2','c3'].map((k,i)=>{
+    const c=r[k]||{score:2,feedback:''}; const sc=Math.min(4,Math.max(1,parseInt(c.score)||2));
+    const dots=[1,2,3,4].map(d=>`<div class="sdot ${d<=sc?'on '+SC[sc]:''}"></div>`).join('');
+    return `<tr><td><div class="cn">${cats[i].label}</div></td><td><span class="cf">${c.feedback}</span></td><td class="scol"><div class="sdots">${dots}</div><br><span class="slv ${LC[sc]}">${LVL[sc]}</span></td></tr>`;
+  }).join('');
+  document.getElementById('ovrTxt').textContent=data.overall||'';
+  document.getElementById('exEl').innerHTML='<p>'+(data.exemplar||'')+'</p>'+(data.exemplar_note?'<div class="ex-note">📌 '+data.exemplar_note+'</div>':'');
+  document.getElementById('nsEl').textContent=data.next_step||'';
+}
+function printFB(){
+  if(!lastFB)return;
+  const{parsed,genre,portion,cats,text}=lastFB;
+  const name=document.getElementById('sName').value||'Student';
+  const dv=document.getElementById('sDate').value;
+  const ds=dv?new Date(dv+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+  const r=parsed.rubric||{};
+  const rows=['c1','c2','c3'].map((k,i)=>{
+    const c=r[k]||{score:2,feedback:''}; const sc=Math.min(4,Math.max(1,parseInt(c.score)||2));
+    const lc=['','#EF4444','#F97316','#3B82F6','#10B981'][sc];
+    const lb=['','#FEE2E2','#FED7AA','#DBEAFE','#D1FAE5'][sc];
+    const lt=['','Beginning 🌱','Developing 🌿','Achieving 🌟','Excelling ⭐'][sc];
+    const dots=[1,2,3,4].map(d=>'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+(d<=sc?lc:'#E5E7EB')+';margin:0 1.5px"></span>').join('');
+    return '<tr><td style="padding:.6rem .85rem;border-bottom:1px solid #E8DDD0;font-weight:800;font-size:.8rem">'+cats[i].label+'</td><td style="padding:.6rem .85rem;border-bottom:1px solid #E8DDD0;font-size:.77rem;color:#6B5F4E">'+c.feedback+'</td><td style="padding:.6rem .85rem;border-bottom:1px solid #E8DDD0;text-align:center"><div style="display:flex;justify-content:center;gap:2px;margin-bottom:3px">'+dots+'</div><span style="font-size:.6rem;font-weight:800;padding:.15rem .38rem;border-radius:999px;background:'+lb+';color:'+lc+'">'+lt+'</span></td></tr>';
+  }).join('');
+  const w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Coach Feedback — '+name+'</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Nunito,Arial,sans-serif;color:#2C2416;padding:2rem;max-width:740px;margin:0 auto;font-size:12.5px}.top{display:flex;justify-content:space-between;border-bottom:3px solid #2C2416;padding-bottom:.85rem;margin-bottom:1.25rem}h1{font-size:1.35rem}.sub,.meta{font-size:.77rem;color:#6B5F4E;margin-top:.15rem}.meta{text-align:right;line-height:1.7}.sec{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#6B5F4E;margin:1.25rem 0 .42rem;padding-bottom:.27rem;border-bottom:1px solid #E8DDD0}.qt{font-style:italic;font-size:.8rem;line-height:1.75;background:#FFF8F0;padding:.78rem .92rem;border-left:3px solid #2C2416;color:#4A3728}table{width:100%;border-collapse:collapse}th{background:#2C2416;color:white;padding:.48rem .85rem;font-size:.65rem;text-transform:uppercase;text-align:left}.ob{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:7px;padding:.78rem .95rem;font-size:.82rem;line-height:1.8}.eb{background:#FFFBEB;border:1px solid #FCD34D;border-radius:7px;padding:.78rem .95rem;font-style:italic;font-size:.82rem;line-height:1.8;color:#78350F}.nb{background:#F0FDF4;border:1px solid #86EFAC;border-radius:7px;padding:.78rem .95rem}.nl{font-size:.65rem;font-weight:800;text-transform:uppercase;color:#166534;margin-bottom:.22rem}.ft{margin-top:1.75rem;padding-top:.85rem;border-top:1px solid #E8DDD0;font-size:.67rem;color:#A89880;text-align:center}@media print{body{padding:1rem}}</style></head><body>');
+  w.document.write('<div class="top"><div><h1>✏️ Writing Coach Feedback</h1><div class="sub">'+genre.name+' — '+portion.name+'</div></div><div class="meta"><strong>'+name+'</strong><br>'+ds+'<br>Year 5–6 Writers Workshop</div></div>');
+  if(text)w.document.write('<div class="sec">Student Writing</div><div class="qt">"'+text.substring(0,500)+(text.length>500?'…':'')+'"</div>');
+  w.document.write('<div class="sec">Writing Rubric</div><table><thead><tr><th style="min-width:140px">Category</th><th>Coach Feedback</th><th style="text-align:center;min-width:90px">Score</th></tr></thead><tbody>'+rows+'</tbody></table>');
+  w.document.write('<div class="sec">Overall Feedback</div><div class="ob">'+(parsed.overall||'')+'</div>');
+  w.document.write('<div class="sec">Exemplar — Strong Writing</div><div class="eb"><p>'+(parsed.exemplar||'')+'</p></div>');
+  w.document.write('<div class="sec">Your Next Step</div><div class="nb"><div class="nl">🎯 Action</div><div>'+(parsed.next_step||'')+'</div></div>');
+  w.document.write('<div class="ft">Year 5–6 Writers Workshop · Support & Push</div></body></html>');
+  w.document.close(); setTimeout(()=>{w.focus();w.print();},700);
+}
+
+// ════════════ TEACHER SESSION SUMMARY ════════════
+function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function checklistState(){
+  const rows=[...document.querySelectorAll('#checklist .ck-row')];
+  const items=rows.map(r=>({ text:r.querySelector('label').textContent.trim(), done:r.querySelector('input').checked }));
+  const done=items.filter(i=>i.done).length;
+  return { items, done, total:items.length };
+}
+function scaffoldLabel(s){ return ['','Light (1) — standard stems','Medium (2) — simplified + structural cues','High (3) — visual frame, word bank & simplified language'][s]||'—'; }
+function exportTeacherSummary(){
+  const u=currentUser||{name:'Student',topic:'',genre:'narrative'};
+  const p=u.profile||{};
+  const ck=checklistState();
+  const draft=document.getElementById('draftArea').value.trim();
+  const name=esc(u.name||'Student');
+  const ds=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const time=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+
+  // Profile rows
+  const biasNice={'non-verbal':'Non-Verbal / Spatial','verbal':'Verbal','even':'Even / Balanced'}[p.bias]||'Not specified';
+  let readingTxt='Not specified';
+  if(p.ngrt!=null && p.realAge!=null){ const sign=p.gap>0?'+':''; readingTxt='Reading age '+p.ngrt.toFixed(1)+' vs real age '+p.realAge.toFixed(1)+' ('+sign+p.gap+' yrs · '+p.readingBand+')'; }
+  else if(p.ngrt!=null){ readingTxt='Reading age '+p.ngrt.toFixed(1)+' ('+p.readingBand+' expected)'; }
+
+  // Supports used
+  const supports=[];
+  if(supportUsed) supports.push('🪜 Sentence-stem support');
+  if(pushUsed) supports.push('🚀 Push challenges');
+  if(p.scaffold>=3) supports.push('🗺️ Visual writing frame + word bank (auto, high scaffold)');
+  if(lastFB) supports.push('🎙️ Audio read-aloud coach');
+  const supportsTxt = supports.length? supports.join(' · ') : 'None used this session';
+
+  // Checklist
+  const ckRows = ck.items.map(i=>'<tr><td style="padding:.35rem .6rem;border-bottom:1px solid #E8DDD0;width:34px;text-align:center;font-size:.95rem">'+(i.done?'✅':'⬜')+'</td><td style="padding:.35rem .6rem;border-bottom:1px solid #E8DDD0;font-size:.8rem'+(i.done?'':';color:#9A8C78')+'">'+esc(i.text)+'</td></tr>').join('');
+  const ckPct = ck.total? Math.round(100*ck.done/ck.total):0;
+
+  // AI written feedback
+  const fb = lastWriteFB ? lastWriteFB.feedback : null;
+  const fbHtml = fb ? fb.split(/\n+/).map(l=>{ l=l.trim(); if(!l) return ''; if(l.startsWith('##')) return '<div class="fbh">'+esc(l.replace(/^#+\s*/,''))+'</div>'; return '<p style="margin:.15rem 0">'+esc(l)+'</p>'; }).join('') : '<em style="color:#9A8C78">No written coach feedback was generated this session.</em>';
+  const fbSource = lastWriteFB ? (lastWriteFB.aiUsed?'AI coach':'offline coach') : '';
+
+  // Audio rubric (optional)
+  let audioBlock='';
+  if(lastFB){
+    const{parsed,genre,portion,cats}=lastFB; const r=parsed.rubric||{};
+    const rows=['c1','c2','c3'].map((k,i)=>{ const c=r[k]||{score:2,feedback:''}; const sc=Math.min(4,Math.max(1,parseInt(c.score)||2));
+      const lt=['','Beginning','Developing','Achieving','Excelling'][sc];
+      return '<tr><td style="padding:.4rem .6rem;border-bottom:1px solid #E8DDD0;font-weight:700;font-size:.76rem">'+esc(cats[i].label)+'</td><td style="padding:.4rem .6rem;border-bottom:1px solid #E8DDD0;font-size:.74rem;color:#6B5F4E">'+esc(c.feedback)+'</td><td style="padding:.4rem .6rem;border-bottom:1px solid #E8DDD0;text-align:center;font-size:.72rem;font-weight:800">'+sc+'/4 · '+lt+'</td></tr>';
+    }).join('');
+    audioBlock='<div class="sec">Audio read-aloud rubric — '+esc(genre.name)+' · '+esc(portion.name)+'</div><table><thead><tr><th>Category</th><th>Feedback</th><th style="text-align:center">Score</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      (parsed.next_step?'<div style="margin-top:.5rem;font-size:.78rem"><strong>Next step:</strong> '+esc(parsed.next_step)+'</div>':'');
+  }
+
+  const w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Teacher Summary — '+name+'</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Nunito,Arial,sans-serif;color:#2C2416;padding:2rem;max-width:760px;margin:0 auto;font-size:12.5px}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #4338CA;padding-bottom:.85rem;margin-bottom:1.1rem}h1{font-size:1.3rem;color:#3730A3}.sub{font-size:.78rem;color:#6B5F4E;margin-top:.15rem}.meta{text-align:right;font-size:.76rem;color:#6B5F4E;line-height:1.7}.sec{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#4338CA;margin:1.15rem 0 .42rem;padding-bottom:.25rem;border-bottom:1px solid #C7D2FE}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.kv{background:#F8FAFF;border:1px solid #E0E7FF;border-radius:7px;padding:.5rem .7rem}.kl{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#6366F1}.kvv{font-size:.82rem;font-weight:700;margin-top:.12rem}.pill{display:inline-block;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:999px;padding:.12rem .5rem;font-size:.72rem;font-weight:700;color:#3730A3;margin:.1rem .15rem 0 0}.bar{height:10px;background:#E5E7EB;border-radius:999px;overflow:hidden;margin:.3rem 0}.barfill{height:100%;background:#4338CA}table{width:100%;border-collapse:collapse;margin-top:.2rem}th{background:#3730A3;color:white;padding:.4rem .6rem;font-size:.62rem;text-transform:uppercase;text-align:left}.draftbox{background:#FFF8F0;border:1px solid #E8DDD0;border-left:3px solid #2C2416;border-radius:6px;padding:.7rem .85rem;font-family:Lora,Georgia,serif;font-size:.82rem;line-height:1.7;white-space:pre-wrap}.fbbox{background:#F5F3FF;border:1px solid #DDD6FE;border-radius:7px;padding:.7rem .9rem}.fbh{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#7C3AED;margin:.55rem 0 .15rem}.fbh:first-child{margin-top:0}.note{font-size:.7rem;color:#9A8C78;margin-top:.3rem}.ft{margin-top:1.6rem;padding-top:.8rem;border-top:1px solid #E8DDD0;font-size:.66rem;color:#A89880;text-align:center}@media print{body{padding:1rem}.kv,.draftbox,.fbbox,table{break-inside:avoid}}</style></head><body>');
+  w.document.write('<div class="top"><div><h1>👩‍🏫 Teacher Session Summary</h1><div class="sub">'+esc(GS.find(g=>g.id===u.genre)?.icon||'✏️')+' '+esc((GS.find(g=>g.id===u.genre)||{}).name||'')+' · "'+esc(u.topic)+'"</div></div><div class="meta"><strong>'+name+'</strong><br>'+ds+' · '+time+'<br>Year 5–6 Writers Workshop</div></div>');
+
+  // Profile + scaffold
+  w.document.write('<div class="sec">Learner profile &amp; scaffold</div><div class="grid">'+
+    '<div class="kv"><div class="kl">CAT4 strength (chosen)</div><div class="kvv">'+esc(biasNice)+'</div></div>'+
+    '<div class="kv"><div class="kl">NGRT reading vs real age</div><div class="kvv">'+esc(readingTxt)+'</div></div>'+
+    '<div class="kv" style="grid-column:1/3"><div class="kl">Scaffold level applied</div><div class="kvv">'+esc(scaffoldLabel(p.scaffold||1))+'</div></div>'+
+    '</div>');
+
+  // Supports used
+  w.document.write('<div class="sec">Support used this session</div><div>'+supportsTxt.split(' · ').map(s=>'<span class="pill">'+esc(s)+'</span>').join('')+'</div>');
+
+  // Checklist coverage
+  w.document.write('<div class="sec">Success checklist — '+ck.done+'/'+ck.total+' ('+ckPct+'%)</div><div class="bar"><div class="barfill" style="width:'+ckPct+'%"></div></div><table><tbody>'+ckRows+'</tbody></table>');
+
+  // Draft
+  w.document.write('<div class="sec">Student draft ('+(draft?draft.split(/\s+/).length:0)+' words)</div><div class="draftbox">'+(draft?esc(draft):'<em style="color:#9A8C78">No draft written yet.</em>')+'</div>');
+
+  // AI feedback
+  w.document.write('<div class="sec">Coach feedback'+(fbSource?' ('+fbSource+')':'')+'</div><div class="fbbox">'+fbHtml+'</div>');
+
+  // Audio rubric if any
+  if(audioBlock) w.document.write(audioBlock);
+
+  w.document.write('<div class="ft">Generated by Writers Workshop · Support &amp; Push — session summary is not stored; print or save as PDF to keep.</div></body></html>');
+  w.document.close(); setTimeout(()=>{w.focus();w.print();},700);
+}
+
+// ════════════ SUMMARY WORKSHOP ════════════
+function initSummary(){
+  document.getElementById('verbChips').innerHTML = VERBS.map(vb=>`<button class="dpill" onclick="pickV('${vb}')">${vb}</button>`).join('');
+  const fl=document.getElementById('factList');
+  if(fl.querySelectorAll('.fact-row').length===0){ for(let i=0;i<3;i++) addFact(); }
+}
+function pickV(vb){ document.getElementById('sVb').value=vb; updatePreview(); }
+const sv=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
+function updatePreview(){
+  const id=sv('sId'),vb=sv('sVb'),fi=sv('sFi');
+  const el=document.getElementById('topicPreview');
+  if(!id&&!vb&&!fi){el.innerHTML='<em style="color:var(--muted);font-size:.87rem">Fill in the three columns to build your sentence…</em>';return;}
+  el.textContent=[id,vb,fi].filter(Boolean).join(' ');
+}
+function autoFill(){
+  const id=sv('sId'),vb=sv('sVb'),fi=sv('sFi');
+  if(!id||!vb||!fi){ toast('Complete all three columns in Step 1 first!','⚠️','warn'); return; }
+  let s=id+' '+vb+' '+fi; s=s.charAt(0).toUpperCase()+s.slice(1); if(!/[.!?]$/.test(s))s+='.';
+  document.getElementById('realSent').value=s;
+}
+function addFact(){
+  const list=document.getElementById('factList');
+  if(list.querySelectorAll('.fact-row').length>=6){ toast('3–6 facts is the sweet spot!','📝','warn'); return; }
+  const n=list.querySelectorAll('.fact-row').length+1;
+  const row=document.createElement('div'); row.className='fact-row'; row.style.cssText='display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem';
+  row.innerHTML=`<span style="font-weight:800;color:var(--sum)">—</span><input type="text" placeholder="Fact ${n} in 2–3 words…" style="flex:1;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;padding:.45rem .7rem;border:2px solid var(--border);border-radius:8px;outline:none">`;
+  list.appendChild(row);
+}
+function insTrans(t){
+  const a=document.getElementById('sumDraft'),p=a.selectionStart,b=a.value.substring(0,p);
+  const ins=(b&&!b.endsWith(' ')&&!b.endsWith('\n'))?' '+t:t;
+  a.value=b+ins+a.value.substring(p); a.focus(); a.selectionStart=a.selectionEnd=p+ins.length; sumWC();
+}
+function sumWC(){ const t=document.getElementById('sumDraft').value.trim(); document.getElementById('sumWcEl').textContent=(t?t.split(/\s+/).length:0)+' words'; }
+
+async function getSummarySupport(){
+  const panel=document.getElementById('sumSupportPanel'), body=document.getElementById('sumSupportBody');
+  panel.classList.add('open');
+  panel.classList.remove('collapsed');
+  const btn=document.getElementById('sumSupportBtn'); btn.disabled=true;
+  body.innerHTML='<div class="stem-loading"><div class="spinner"></div><p style="font-size:.84rem;font-weight:700;color:#065F46">Building summary stems…</p></div>';
+  const orig=document.getElementById('origText').value.trim();
+  const topic = (currentUser?currentUser.topic:'') || orig.substring(0,120);
+  const p = currentUser && currentUser.profile;
+  const brief = profileSupportBrief(p);
+  try{
+    const sys=[
+      'You are a warm writing support coach for Year 5-6 students (NZ Level 3) teaching the Step Up to Writing summary method.',
+      'Give SENTENCE STEMS (sentence beginnings to finish) for writing an objective summary of the given text/topic.',
+      'Cover stages: topic sentence (Identify + Verb + Finish Thought), first fact, adding facts with transitions, and a closing.',
+      'No personal opinions in the stems. Each stem ends with an ellipsis.',
+      brief? brief : 'Keep vocabulary simple.',
+      'Return ONLY valid JSON, no markdown, shaped: {"groups":[{"label":"","stems":["",""]}]}. 3 to 4 groups.'
+    ].join(' ');
+    const msg=['Topic / title: '+topic, orig?('Text being summarised (first part): '+orig.substring(0,600)):'No source text pasted yet.'].join('\n');
+    const raw=await ai(sys,msg);
+    let data = raw!==null ? parseAIJSON(raw) : null;
+    if(!data||!data.groups){ data={groups:Object.entries(FALLBACK_STEMS.summary).map(([label,stems])=>({label,stems}))}; if(raw===null) toast('Showing offline stems — add your AI code.','🪜'); }
+    renderStems(body, data, 'sum');
+  }catch(e){
+    renderStems(body, {groups:Object.entries(FALLBACK_STEMS.summary).map(([label,stems])=>({label,stems}))}, 'sum');
+    toast('Showing offline stems ('+e.message+')','🪜','warn');
+  }
+  btn.disabled=false;
+}
+
+async function getSumFeedback(){
+  const draft=document.getElementById('sumDraft').value.trim();
+  if(draft.length<25){ toast('Write your summary paragraph first! 📝','⚠️','warn'); return; }
+  const btn=document.getElementById('sumFbBtn'); btn.disabled=true; btn.textContent='⏳ Coach is reading…';
+  const res=document.getElementById('sumFbResult'); res.classList.add('open');
+  document.getElementById('sumFbBody').innerHTML='<div class="spin-wrap"><div class="spinner"></div><p>Reading your summary…</p></div>';
+  const orig=document.getElementById('origText').value.trim();
+  const ts=document.getElementById('realSent').value.trim();
+  try{
+    const sys=[
+      'You are a warm encouraging summary-writing coach for Year 5-6 students (NZ Level 3) using the Step Up to Writing method.',
+      'Check: topic sentence uses Identify + Verb + Finish Thought; no personal opinion; key facts present; transitions used; objective tone matching the original.',
+      'Give feedback in three sections using ## headings: ## What is Working, ## Look Closer At, ## One Thing to Try Next.',
+      'Quote 1-2 of the student actual words. Keep language simple for 10-year-olds.'
+    ].join(' ');
+    const msg=[orig?('Original text: '+orig.substring(0,800)):'', ts?('Their topic sentence: '+ts):'', 'Student summary: '+draft].filter(Boolean).join('\n');
+    const raw=await ai(sys,msg);
+    const out = raw!==null ? raw : offlineFeedback(draft, GS.find(g=>g.id==='summary'));
+    document.getElementById('sumFbBody').innerHTML=formatFeedback(out);
+    if(raw===null) toast('Offline feedback — add your AI code for personalised coaching.','💬');
+  }catch(e){
+    document.getElementById('sumFbBody').innerHTML=formatFeedback(offlineFeedback(draft, GS.find(g=>g.id==='summary')));
+    toast('Offline feedback ('+e.message+')','💬','warn');
+  }
+  btn.disabled=false; btn.textContent='🤖 Get summary coach feedback';
+}
+
+// ════════════ TOAST ════════════
+function toast(msg, icon, type){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div'); t.className='toast '+(type||'');
+  t.innerHTML=(icon?'<span>'+icon+'</span>':'')+'<span>'+msg+'</span>';
+  c.appendChild(t); requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},3400);
+}
+
+// ════════════ INIT ════════════
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderGenrePick();
+  ['ngrtAge','realAge'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.addEventListener('input', updateProfileReadout);
+  });
+  document.getElementById('studentName').focus();
+});
+</script>
+</body>
+</html>
